@@ -40,7 +40,12 @@ To use this form of integration, implement a [Canvas.getInnerHTML](../classes/Ca
      draw : function () {
          if (!this.readyToDraw()) return this;
          this.Super("draw", arguments);
-         CKEDITOR.replace(this.getID() + "_ckEditor");
+         CKEDITOR.replace(this.getID() + "_ckEditor", {
+             // CKEditor's own dialogs must float above SmartClient's
+             baseFloatZIndex: 300000,
+             // these plugins resize the editor beyond the bounds of the Canvas
+             removePlugins: "autogrow,resize,maximize,div,elementspath"
+         });
          return this;
      },
      redrawOnResize:false // see next section

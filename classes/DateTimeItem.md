@@ -11,7 +11,7 @@
 ### Description
 A simple [DateItem subclass](DateItem.md#class-dateitem) for editing [regular datetime](DateUtil.md#classmethod-dateutilcreatedatetime) values, where date and time elements are relevant.
 
-The item edits datetimes directly as text-values, formatted according to your locale and settings such as [DateItem.dateFormatter](DateItem.md#attr-dateitemdateformatter).
+The item edits datetimes directly as text-values, formatted according to your locale and settings such as [DateItem.dateFormatter](DateItem.md#attr-dateitemdateformatter). A separate control for the time part is available in the picker: with [DateItem.showPickerTimeItem](DateItem.md#attr-dateitemshowpickertimeitem) (the default) the [DateChooser](DateChooser.md#class-datechooser) shows a [time field](DateChooser.md#attr-datechoosertimeitem) beside the calendar, so the user can pick the date with one control and the time with another. There is no built-in item that edits one datetime through two side-by-side fields; where that is wanted, a [CanvasItem](CanvasItem.md#class-canvasitem) wrapping a [DateItem](DateItem.md#class-dateitem) and a [TimeItem](TimeItem.md#class-timeitem) can combine their values.
 
 To edit [logical-Date values](DateUtil.md#classmethod-dateutilcreatelogicaldate), see [DateItem](DateItem.md#class-dateitem), and to edit [logical-time values](DateUtil.md#classmethod-dateutilcreatelogicaltime), see [TimeItem](TimeItem.md#class-timeitem). For [relative-date features](../reference_2.md#type-relativedatestring), see [RelativeDateItem](RelativeDateItem.md#class-relativedateitem).
 

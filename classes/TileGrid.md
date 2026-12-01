@@ -1369,6 +1369,19 @@ This method is invoked automatically by each tile created as an instance of the 
 
 The default implementation of this method uses an automatically generated [detailViewer autoChild](DetailViewer.md#class-detailviewer) to generate HTML for the specified `tileRecord` based on the specified [TileGrid.fields](#attr-tilegridfields) for this tileGrid.
 
+Override it to render each record as HTML of your own, which is the way to show fetched records in any layout a DetailViewer does not provide, such as a list of comments. The grid still does the fetching, paging and cache synchronization; only the rendering changes. Values that come from users must be escaped before they are placed in HTML:
+
+```
+ isc.TileGrid.create({
+     dataSource: "comments", autoFetchData: true, tileWidth: 400, tileHeight: 80,
+     getTileHTML : function (record) {
+         return "<div class='comment'><b>" + String(record.author).asHTML() +
+                "</b> " + String(record.text).asHTML() + "</div>";
+     }
+ });
+ 
+```
+
 ### Parameters
 
 | Name | Type | Optional | Default | Description |

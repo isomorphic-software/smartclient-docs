@@ -11,6 +11,19 @@ When a user's session has expired and the user tries to navigate to a protected 
 
 The ideal handling of this scenario is that the form's attempt to save is "suspended" while the user re-authenticates, then is completed normally. SmartClient makes it easy to implement this ideal handling _without_ having to implement session timeout handling in every codepath that contacts the server, by providing central notification of session timeout, and the ability to re-send a transaction that encountered session timeout.
 
+#### The login page
+
+Build the login page itself as plain HTML rather than from SmartClient components. A plain page interoperates with single sign-on and other authentication systems that expect to own it, loads in an instant, and can start loading the application's modules while the user is still typing. For the form-based authentication built into servlet engines such as Tomcat, the form is:
+
+```
+ <form method="POST" action="j_security_check">
+     <input type="text" name="j_username">
+     <input type="password" name="j_password">
+ </form>
+ 
+```
+The field names `j_username` and `j_password` and the action `j_security_check` are the servlet specification's, so the same page works under any compliant container; the container also lets you name an error page to show when the credentials are refused. Whatever the page looks like, it must carry the `loginRequiredMarker` described next, so that a background request which lands on it is recognized as a session timeout rather than a malformed response.
+
 #### Detecting session timeout
 
 To enable SmartClient to detect that session timeout has occurred, a special marker needs to be added to the HTTP response that is sent when a user's session has timed out. This is called the `loginRequiredMarker`.

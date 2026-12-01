@@ -23,10 +23,7 @@ In many applications this behavior is acceptable but there may be cases where us
 **Broadcasting changes:**  
 The [DataSource.updateCaches](../classes/DataSource_1.md#method-datasourceupdatecaches) method is a way to notify a DataSource that a change has occurred. It will update its client-side caches to reflect the change and databound components showing the record will be refreshed as appropriate.
 
-Developers using the SmartClient server and [messaging](messaging.md#kb-topic-real-time-messaging) may use this feature to propagate changes from the server to the client.
-
-See this [blog post](https://isomorphic.atlassian.net/wiki/spaces/Main/pages/525130/How+to+propagate+data+source+changes+to+all+clients+by+using+the+Real-Time+Messaging+Module) for details on this approach.  
-_Note: The sample project in this post is a SmartGWT project rather than SmartClient project. This means the client-side code to handle the server response is written in Java rather than JavaScript - but the methodology directly translates to SmartClient JavaScript and should be easy to understand._
+Developers using the SmartClient server and [messaging](messaging.md#kb-topic-real-time-messaging) can use this to propagate every change to every client; the messaging overview shows the server-side broadcast and the client-side handler in full.
 
 **Detecting concurrent edits:**  
 Note that even if an application is using Realtime Messaging or some similar approach to notify users of external edits as soon as they occur, it is still possible to get concurrent edit attempts on the same record.

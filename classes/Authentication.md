@@ -19,6 +19,8 @@ It is not intended to be used directly to store and retrieve user data, and whil
 
 There are no security implications to calling `setRoles()` or other APIs on the `Authentication` class. The provided data affects only client-side components. All actual security enforcement must be done server-side - see the QuickStart Guide, especially the sections on Declarative Security, to understand how role-based authorization can be used on the server.
 
+When the servlet container does the authentication (a Tomcat realm, for instance), the roles are known only on the server, as `HttpServletRequest.isUserInRole()`. To let the user interface branch on them, have the application's first request return them: a [DMI](../kb_topics/dmiOverview.md#kb-topic-direct-method-invocation) or a [fetch](DataSource_1.md#class-datasource) that reads the `HttpServletRequest`, tests the roles the application cares about and sends the names back, which the client then passes to `setRoles()`. That is a convenience for the user interface only; [Declarative\\n Security](../kb_topics/declarativeSecurity.md#kb-topic-declarative-security) enforces the same roles on every data request without any help from the client.
+
 **Rule Context**
 
 The default ruleContext obtained from [Canvas.getRuleContext](Canvas_1.md#method-canvasgetrulecontext) includes a property for the current authentication information (based on [Authentication.getUserSchema](#classmethod-authenticationgetuserschema)):

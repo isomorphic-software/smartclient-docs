@@ -146,7 +146,76 @@ So for example, if you have Topic ConnectionFactory named either "jms/MyFactory"
         messaging.jms.topicConnectionFactory: MyFactory
  
 ```
-Example configurations for various popular JMS engines (ActiveMQ, JBoss, etc) can be found on the [Isomorphic Public Wiki](https://isomorphic.atlassian.net/wiki/spaces/Main/overview). Try searching for ["messaging"](https://isomorphic.atlassian.net/wiki/search?text=messaging) or ["jms"](https://isomorphic.atlassian.net/wiki/search?text=jms) or the name of the engine you are trying to configure.
+#### Example: Apache ActiveMQ under Tomcat
+
+A complete configuration for a broker that Tomcat reaches through its own JNDI. In `server.properties`:
+
+```
+ messaging.dispatcherImplementer: com.isomorphic.messaging.JMSMessageDispatcher
+ messaging.jms.context: _container_
+ messaging.jms.jndiPrefix:
+ messaging.jms.topicConnectionFactory: jms/ConnectionFactory
+ jndi.messaging.java.naming.factory.initial: org.apache.activemq.jndi.ActiveMQInitialContextFactory
+ jndi.messaging.java.naming.provider.url: tcp://brokerhost:61616
+ 
+```
+In Tomcat's `conf/context.xml` (or the application's own context descriptor), one Resource for the connection factory and one per channel, each channel being a JMS topic whose `physicalName` is the channel name:
+```
+ <Resource auth="Container" name="jms/ConnectionFactory"
+           type="org.apache.activemq.ActiveMQConnectionFactory"
+           factory="org.apache.activemq.jndi.JNDIReferenceFactory"
+           brokerURL="tcp://brokerhost:61616" useEmbeddedBroker="false"
+           brokerName="localhost"/>
+ <Resource auth="Container" name="chatChannel"
+           type="org.apache.activemq.command.ActiveMQTopic"
+           factory="org.apache.activemq.jndi.JNDIReferenceFactory"
+           physicalName="chatChannel"/>
+ 
+```
+To run the broker inside Tomcat instead of as a separate process, point both URLs at the in-VM transport, `vm://localhost`, and set `useEmbeddedBroker="true"` on the connection factory Resource. Either way the ActiveMQ client jar (`activemq-all`) and its logging dependencies must be on Tomcat's classpath, and the application needs the same client jar.
+
+#### Synchronizing DataSource caches across clients
+
+The most common use of messaging in a data-driven application is to let every user see a change as soon as any user saves it. Nothing about that is specific to a component: a change is broadcast as the DSResponse the server produced for it, and each client hands it to [DataSource.updateCaches](../classes/DataSource_1.md#method-datasourceupdatecaches), which updates every [ResultSet](../classes/ResultSet.md#class-resultset) and [ResultTree](../classes/ResultTree.md#class-resulttree) on that DataSource exactly as if that client had made the change itself.
+
+On the server, intercept the write operations of the DataSource and broadcast each response once it has succeeded. A [DataSource subclass](../classes/DataSource_1.md#attr-datasourceserverconstructor) is one place to do that; a [DMI](dmiOverview.md#kb-topic-direct-method-invocation) wrapping `dsRequest.execute()` is another.
+
+```
+ public class BroadcastingDataSource extends SQLDataSource {
+     public DSResponse executeAdd(DSRequest req) throws Exception {
+         return broadcast(super.executeAdd(req), "update");
+     }
+     public DSResponse executeUpdate(DSRequest req) throws Exception {
+         return broadcast(super.executeUpdate(req), "update");
+     }
+     public DSResponse executeRemove(DSRequest req) throws Exception {
+         return broadcast(super.executeRemove(req), "remove");
+     }
+     private DSResponse broadcast(DSResponse resp, String operationType) throws Exception {
+         if (resp.getStatus() == DSResponse.STATUS_SUCCESS) {
+             Map message = new HashMap();
+             message.put("operationType", operationType);
+             message.put("data", resp.getRecords());
+             ISCMessageDispatcher.instance().send(new ISCMessage("employees", message));
+         }
+         return resp;
+     }
+ }
+ 
+```
+Each client subscribes to the channel and applies what arrives:
+```
+ isc.Messaging.subscribe("employees", function (message) {
+     isc.DataSource.get("employees").updateCaches({
+         operationType: message.operationType,
+         data: message.data
+     });
+ });
+ 
+```
+Two details of the example are deliberate. An "add" is broadcast as an "update": the client that made the change has already applied the server's response to its own caches, and an "update" for a row a cache does not hold adds it (see [DataSource.updateCaches](../classes/DataSource_1.md#method-datasourceupdatecaches)), so every client ends up with one copy of the new row. And the records are the complete rows the server returned, which is what `updateCaches()` expects by default; a broadcast that carries only the fields that changed must say so with [cacheSyncData:"partial"](../classes/DSResponse.md#attr-dsresponsecachesyncdata).
+
+Broadcasting does not prevent two users from editing the same record at once; see [concurrentEdits](concurrentEdits.md#kb-topic-handling-concurrent-edits-in-smartclient-datasources) for detecting that.
 
 #### Other Messaging properties
 

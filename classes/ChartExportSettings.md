@@ -79,7 +79,7 @@ Distribution only: the Cumulative % column.
 ## Attr: ChartExportSettings.includeCodes
 
 ### Description
-Comparison only: the raw Code column retained beside resolved labels (for joins and pivots against the source data). Only emitted when labels actually differ from the stored values.
+The raw code column retained beside resolved labels, in the Comparison, Trend and Matrix shapes (for joins and pivots against the source data). Only emitted when labels actually differ from the stored values, and never for a date facet, whose periods are their own stored values. A foreign key's column is titled "`<field title>` ID"; an enum valueMap's keeps the generic "Code".
 
 ### Groups
 

@@ -28,6 +28,27 @@ Maximum rows a client-executed fetch may export. When a component's fetch would 
 **Flags**: IR
 
 ---
+## Attr: MultiSheetExportSettings.exportAllFields
+
+### Description
+Export every data field of each component's records, rather than only the columns the component shows: the DataSource's default binding plus the component's own fields — the [DataBoundComponent.useAllDataSourceFields](DataBoundComponent.md#attr-databoundcomponentusealldatasourcefields) rule — with every admitted field receiving the same name/ID pairing and valueMap treatment as the default export. Specifically:
+
+*   a DataSource field that is not `hidden` exports (detail fields included), and a DataSource-hidden field exports only when the component's own fields specify it — specifying a field reveals it;
+*   a component field declared `hidden:true` stays out, but a column the user merely hid at runtime is still a field of the component and exports;
+*   `canExport:false` or `canView:false` fields never export;
+*   a [DataSourceField.displayField](DataSourceField.md#attr-datasourcefielddisplayfield) sibling appears once, as its foreign key's name column, whatever its own `hidden` setting;
+*   primary keys, and the foreign keys of exported related fields, join the [ID block](#attr-multisheetexportsettingsincludeidcolumns);
+*   colliding titles are prefixed with their relationship ("Delivery Location Name"), so no sheet carries several columns with one title.
+
+Off by default; the [export dialog](Canvas_1.md#method-canvasshowexportconfigdialog) offers it as a per-run checkbox. Aggregated components ignore the setting (their columns are the aggregation's), and scheduled and shared exports use the default.
+
+### Groups
+
+- descendantDataExport
+
+**Flags**: IR
+
+---
 ## Attr: MultiSheetExportSettings.title
 
 ### Description
@@ -68,6 +89,20 @@ Per-call overrides for the cover and caption label strings. Property names and d
 
 ### Description
 Base name for the downloaded file (the `.xlsx` extension is appended). When unset, a filesystem-safe name is derived from [MultiSheetExportSettings.title](#attr-multisheetexportsettingstitle).
+
+### Groups
+
+- descendantDataExport
+
+**Flags**: IR
+
+---
+## Attr: MultiSheetExportSettings.includeIDColumns
+
+### Description
+A grid sheet pairs every resolvable name with its underlying key: foreign keys export the related record's name under the field's own title, and the raw ids and codes form a block of columns at the right of the sheet — each displayed foreign key's id (titled "`<field title>` ID"), each valueMap field's stored code (titled "`<field title>` Code"), plus the record's primary key even when not displayed. Names are not unique, so these keys are what joins one sheet to another.
+
+The block is on by default; set `includeIDColumns:false` to export only the readable columns. Charts control their equivalent raw-code column via [ChartExportSettings.includeCodes](ChartExportSettings.md#attr-chartexportsettingsincludecodes).
 
 ### Groups
 

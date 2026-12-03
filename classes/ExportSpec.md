@@ -21,6 +21,8 @@ Optional caption rendered above the sheet's header row. The export may append fu
 ### Description
 The sheet's columns, in order: objects with `name` (the property read from each row or fetched record), `title` (the rendered column header), and optional `type` and `format` hints the export engine uses to pick cell formats.
 
+A column may also carry `sourceField` — the row property its values are read from, when that differs from `name`, so two columns can read one stored value — and `valueMap`, applied to the read value so the cell shows display text rather than the stored code.
+
 ### Groups
 
 - descendantDataExport

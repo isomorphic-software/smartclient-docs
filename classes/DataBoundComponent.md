@@ -145,6 +145,8 @@ When set, by default the component forces server-side filtering and sorting so e
 
 Use [DataBoundComponent.setRecordLimit](#method-databoundcomponentsetrecordlimit) to change the cap at runtime. Compatible with all [DataSource](DataSource_1.md#class-datasource) types (clientOnly, server-backed, cacheAllData) — the cap is enforced in the [ResultSet](ResultSet.md#class-resultset) layer, so any DataSource that honors `endRow` works.
 
+A containing multi-sheet data export ([Canvas.exportDescendantData](Canvas_1.md#method-canvasexportdescendantdata)) honors the limit as well: the component's sheet carries at most this many rows, and when rows were actually cut, a chart sheet's summary row and percentage column are titled "Top N Total" / "% of Top N" so the sheet never claims to total the full data set.
+
 Not supported on [TreeGrid](TreeGrid.md#class-treegrid) or [CubeGrid](CubeGrid.md#class-cubegrid); their data models differ enough that "top N" needs separate design.
 
 ### Groups

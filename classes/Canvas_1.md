@@ -490,6 +490,18 @@ Otherwise, if the global setting for autoDraw remains `true`, you must set autoD
 **Flags**: IR
 
 ---
+## Attr: Canvas.exportConfigAllFieldsTitle
+
+### Description
+Label of the [exportAllFields](MultiSheetExportSettings.md#attr-multisheetexportsettingsexportallfields) checkbox in the [export configuration dialog](#method-canvasshowexportconfigdialog).
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IR
+
+---
 ## Attr: Canvas.proportionalResizing
 
 ### Description
@@ -7555,7 +7567,7 @@ Remove a candidate from [Canvas.snapAlignCandidates](#attr-canvassnapaligncandid
 ## Method: Canvas.showExportConfigDialog
 
 ### Description
-Opens a dialog letting the user adjust the workbook title and filename and choose which components to include, then runs [Canvas.exportDescendantData](#method-canvasexportdescendantdata) with those choices. The Export button is focused when the dialog opens, so a single keypress accepts the defaults and exports exactly what `exportDescendantData()` would have.
+Opens a dialog letting the user adjust the workbook title and filename, choose which components to include, and opt into [exporting all data fields](MultiSheetExportSettings.md#attr-multisheetexportsettingsexportallfields), then runs [Canvas.exportDescendantData](#method-canvasexportdescendantdata) with those choices. The Export button is focused when the dialog opens, so a single keypress accepts the defaults and exports exactly what `exportDescendantData()` would have.
 
 The checklist offers every component the export could include - components opted out via [shouldExport](DataBoundComponent.md#attr-databoundcomponentshouldexport) appear unchecked, so a run can include them. **Every choice applies to that run only**: nothing in the dialog modifies the components.
 
@@ -10056,23 +10068,5 @@ Sets the background to an image file given by newImage. This URL should be given
 ### Groups
 
 - appearance
-
----
-## Method: Canvas.getEvents
-
-### Description
-Returns all Actions and Workflows defined on event handler properties of this canvas and all descendant canvases, including [FormItems](FormItem.md#class-formitem) within [DynamicForms](DynamicForm.md#class-dynamicform). Each returned record identifies the source component, the event handler name, and the Action or Workflow definition.
-
-This method walks the canvas tree rooted at this component and inspects every registered [StringMethod](../reference_2.md#type-stringmethod) property for an attached Action or Workflow. For DynamicForms, FormItem event handlers (such as ButtonItem.click or FormItem.changed) are also scanned, since FormItems store their own handlers separately from the canvas tree. Screen-global [workflows](#attr-canvasworkflows) are also included.
-
-Destroyed components are automatically excluded since they are removed from the canvas tree; changes via [setProperties()](Class.md#method-classsetproperties) are reflected immediately because current property values are read on each call.
-
-### Returns
-
-`[Array of Object](#type-array-of-object)` — array of records with properties:
-
-*   `source` ([Canvas](#class-canvas) or [FormItem](FormItem.md#class-formitem)) - the component that owns the event handler
-*   `eventName` (String) - the name of the event handler property (e.g. "click")
-*   `event` (Object) - the Action or Workflow definition (the original expression passed to the event handler)
 
 ---

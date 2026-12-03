@@ -22,6 +22,8 @@ Per-component control is declarative: [shouldExport](../classes/DataBoundCompone
 - [MultiSheetExportSettings.exportFilename](../classes/MultiSheetExportSettings.md#attr-multisheetexportsettingsexportfilename)
 - [MultiSheetExportSettings.includeHidden](../classes/MultiSheetExportSettings.md#attr-multisheetexportsettingsincludehidden)
 - [MultiSheetExportSettings.maxExportRows](../classes/MultiSheetExportSettings.md#attr-multisheetexportsettingsmaxexportrows)
+- [MultiSheetExportSettings.exportAllFields](../classes/MultiSheetExportSettings.md#attr-multisheetexportsettingsexportallfields)
+- [MultiSheetExportSettings.includeIDColumns](../classes/MultiSheetExportSettings.md#attr-multisheetexportsettingsincludeidcolumns)
 - [MultiSheetExportSettings.labels](../classes/MultiSheetExportSettings.md#attr-multisheetexportsettingslabels)
 - [MultiSheetExportSettings.callback](../classes/MultiSheetExportSettings.md#attr-multisheetexportsettingscallback)
 - [DataBoundComponent.shouldExport](../classes/DataBoundComponent.md#attr-databoundcomponentshouldexport)

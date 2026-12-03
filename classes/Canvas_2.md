@@ -4,6 +4,24 @@
 
 ---
 
+## Method: Canvas.getEvents
+
+### Description
+Returns all Actions and Workflows defined on event handler properties of this canvas and all descendant canvases, including [FormItems](FormItem.md#class-formitem) within [DynamicForms](DynamicForm.md#class-dynamicform). Each returned record identifies the source component, the event handler name, and the Action or Workflow definition.
+
+This method walks the canvas tree rooted at this component and inspects every registered [StringMethod](../reference_2.md#type-stringmethod) property for an attached Action or Workflow. For DynamicForms, FormItem event handlers (such as ButtonItem.click or FormItem.changed) are also scanned, since FormItems store their own handlers separately from the canvas tree. Screen-global [workflows](Canvas_1.md#attr-canvasworkflows) are also included.
+
+Destroyed components are automatically excluded since they are removed from the canvas tree; changes via [setProperties()](Class.md#method-classsetproperties) are reflected immediately because current property values are read on each call.
+
+### Returns
+
+`[Array of Object](#type-array-of-object)` — array of records with properties:
+
+*   `source` ([Canvas](Canvas_1.md#class-canvas) or [FormItem](FormItem.md#class-formitem)) - the component that owns the event handler
+*   `eventName` (String) - the name of the event handler property (e.g. "click")
+*   `event` (Object) - the Action or Workflow definition (the original expression passed to the event handler)
+
+---
 ## Method: Canvas.getInnerWidth
 
 ### Description

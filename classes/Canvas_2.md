@@ -4,6 +4,110 @@
 
 ---
 
+## Method: Canvas.drawn
+
+### Description
+Notification method fired when a canvas has been drawn into the page.
+
+---
+## Method: Canvas.setMinWidth
+
+### Description
+Resizes the widget horizontally if required to satisfy the specified [Canvas.minWidth](Canvas_1.md#attr-canvasminwidth).
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| width | [number](#type-number) | false | — | new minimum width |
+
+### Groups
+
+- sizing
+
+---
+## Method: Canvas.setShowShadow
+
+### Description
+Method to update [Canvas.showShadow](Canvas_1.md#attr-canvasshowshadow).
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| showShadow | [boolean](../reference.md#type-boolean) | false | — | true if the shadow should be visible false if not |
+
+### Groups
+
+- shadow
+
+---
+## Method: Canvas.pointerPositioned
+
+### Description
+Notification fired each time the pointer is positioned. Does nothing by default.
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| edge | [String](#type-string) | false | — | the edge of this canvas the pointer is on: "T", "B", "L" or "R" |
+| pointerRect | [Array of int](#type-array-of-int) | false | — | the pointer's page rectangle, see [Canvas.getPointerRect](Canvas_1.md#method-canvasgetpointerrect) |
+
+---
+## Method: Canvas.dragResizeStart
+
+### Description
+Executed when resize dragging first starts. No default implementation. Create this handler to set things up for the drag resize.
+
+### Returns
+
+`[Boolean](#type-boolean)` — false to cancel the drag reposition action
+
+### Groups
+
+- widgetEvents
+
+### See Also
+
+- [Canvas.getOffsetX](Canvas_1.md#method-canvasgetoffsetx)
+- [Canvas.getOffsetY](Canvas_1.md#method-canvasgetoffsety)
+
+**Flags**: A
+
+---
+## Method: Canvas.getParentCanvas
+
+### Description
+Returns the parent of this canvas, if any.
+
+See [containment](../kb_topics/containment.md#kb-topic-component-containment-and-hierarchy) for an overview of parent/child relationships.
+
+### Returns
+
+`[Canvas](#type-canvas)` — the parent canvas, null if none exists.
+
+### Groups
+
+- containment
+
+---
+## Method: Canvas.setBackgroundImage
+
+### Description
+Sets the background to an image file given by newImage. This URL should be given as a string relative to the image directory for the page (./images by default).
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| newImage | [SCImgURL](../reference_2.md#type-scimgurl) | false | — | new URL (local to Page image directory) for background image |
+
+### Groups
+
+- appearance
+
+---
 ## Method: Canvas.getEvents
 
 ### Description

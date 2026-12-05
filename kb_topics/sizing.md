@@ -38,7 +38,7 @@ Width and height of an object
 - [Canvas.setWidth](../classes/Canvas_1.md#method-canvassetwidth)
 - [Canvas.getHeight](../classes/Canvas_1.md#method-canvasgetheight)
 - [Canvas.setHeight](../classes/Canvas_2.md#method-canvassetheight)
-- [Canvas.setMinWidth](../classes/Canvas_1.md#method-canvassetminwidth)
+- [Canvas.setMinWidth](../classes/Canvas_2.md#method-canvassetminwidth)
 - [Canvas.setMinHeight](../classes/Canvas_2.md#method-canvassetminheight)
 - [Canvas.getRight](../classes/Canvas_1.md#method-canvasgetright)
 - [Canvas.setRight](../classes/Canvas_1.md#method-canvassetright)

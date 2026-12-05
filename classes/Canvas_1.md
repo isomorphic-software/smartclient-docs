@@ -725,7 +725,7 @@ Also note that opacity is incompatible with [backMasks](#attr-canvasusebackmask)
 ## Attr: Canvas.updateTabPositionOnReparent
 
 ### Description
-Should canvases with a [parent canvas](#method-canvasgetparentcanvas) be added to the TabIndexManager under the parent as described in [Canvas.updateChildTabPositions](#method-canvasupdatechildtabpositions) and [Canvas.updateChildTabPosition](#method-canvasupdatechildtabposition)?
+Should canvases with a [parent canvas](Canvas_2.md#method-canvasgetparentcanvas) be added to the TabIndexManager under the parent as described in [Canvas.updateChildTabPositions](#method-canvasupdatechildtabpositions) and [Canvas.updateChildTabPosition](#method-canvasupdatechildtabposition)?
 
 If set to false, the tab-position will not be modified on parent change.
 
@@ -883,7 +883,7 @@ This setting is not supported for general use, but in certain cases, it has been
 ### Description
 Number of pixels the left side of the widget is offset to the right from its default drawing context (either its parent's topleft corner, or the document flow, depending on the value of the [Canvas.position](#attr-canvasposition) property).
 
-Can also be set as a percentage, specified as a String ending in '%', eg, "50%". In this case the top coordinate is considered as a percentage of the specified width of the [parent](#method-canvasgetparentcanvas).
+Can also be set as a percentage, specified as a String ending in '%', eg, "50%". In this case the top coordinate is considered as a percentage of the specified width of the [parent](Canvas_2.md#method-canvasgetparentcanvas).
 
 ### Groups
 
@@ -1137,7 +1137,7 @@ Indicates whether this widget can be resized by dragging on the edges and/or cor
 ### Description
 Absolute or relative, corresponding to the "absolute" (with respect to parent) or "relative" (with respect to document flow) values for the CSS position attribute.
 
-Setting `position:"relative"` enables SmartClient components to be embedded directly into the native HTML flow of a page, causing the component to be rendered within an existing DOM structure. This attribute should only be set to `"relative"` on a top level component (a component with no [Canvas.getParentCanvas](#method-canvasgetparentcanvas)).
+Setting `position:"relative"` enables SmartClient components to be embedded directly into the native HTML flow of a page, causing the component to be rendered within an existing DOM structure. This attribute should only be set to `"relative"` on a top level component (a component with no [Canvas.getParentCanvas](Canvas_2.md#method-canvasgetparentcanvas)).
 
 There are 2 ways to embed relatively positioned canvases in the DOM - by default the component will be written out inline when it gets [drawn()n](#method-canvasdraw). For example to embed a canvas in an HTML table you could use this code:
 
@@ -1268,7 +1268,7 @@ Specifies the cursor image to display when the mouse pointer is over this widget
 
 ### Description
 This Canvas's immediate parent, if any. May be specified as a Canvas instance or the String ID of a Canvas.  
-Can be initialized, but any subsequent manipulation should be via [addChild()](Canvas_2.md#method-canvasaddchild) and [removeChild()](Canvas_2.md#method-canvasremovechild) calls on the parent. The parent Canvas should be fetched using [getParentCanvas()](#method-canvasgetparentcanvas).
+Can be initialized, but any subsequent manipulation should be via [addChild()](Canvas_2.md#method-canvasaddchild) and [removeChild()](Canvas_2.md#method-canvasremovechild) calls on the parent. The parent Canvas should be fetched using [getParentCanvas()](Canvas_2.md#method-canvasgetparentcanvas).
 
 See [containment](../kb_topics/containment.md#kb-topic-component-containment-and-hierarchy) for an overview of parent/child relationships.
 
@@ -1530,6 +1530,14 @@ When a [grouping frame](#attr-canvasisgroup) is applied, including on the first 
 **Flags**: IRW
 
 ---
+## Attr: Canvas.pointerDepth
+
+### Description
+How far the pointer's apex projects from the edge of the canvas, in pixels. The same meaning applies to all four edges. The pointer is drawn, not styled, so no CSS needs to change along with this value.
+
+**Flags**: IR
+
+---
 ## Attr: Canvas.snapAlignCenterLineStyle
 
 ### Description
@@ -1564,6 +1572,14 @@ If this widget has dragAppearance `"target"`, this value specifies the opacity t
 - dragdrop
 
 **Flags**: IRWA
+
+---
+## Attr: Canvas.pointerEdge
+
+### Description
+The edge of this canvas that the pointer is on ("T", "B", "L" or "R"), as resolved the last time the pointer was positioned, including when [PointerSettings.snapTo](PointerSettings.md#attr-pointersettingssnapto) was chosen automatically. Null until then.
+
+**Flags**: R
 
 ---
 ## Attr: Canvas.backgroundPosition
@@ -1631,7 +1647,7 @@ By default, `autoPopulateData` is true for any component that is contained with 
 
 Note that, if there is a non-DBC in your screen that wants to access fields in the expected dataContext, the DynamicProperty can refer to properties that auto-populated DBCs will place into the ruleContext. For example, with a DynamicForm "itemEditor" bound to "supplyItem", a header above could use itemEditor.values.itemName to display the name of the item. The header will then show the expected value as soon as the DynamicForm is auto-populated.
 
-Similarly, the [DataView.drawn()](#method-canvasdrawn) StringMethod fires after auto-population has occurred, so any startup actions in a screen will likewise be able to utilize data from the `dataContext` by just referring to it via `ruleScope`.
+Similarly, the [DataView.drawn()](Canvas_2.md#method-canvasdrawn) StringMethod fires after auto-population has occurred, so any startup actions in a screen will likewise be able to utilize data from the `dataContext` by just referring to it via `ruleScope`.
 
 ### Groups
 
@@ -3089,7 +3105,9 @@ This property in conjunction with the [pointerSettings.snapTo](../reference.md#o
 
 Depending on the `pointerSettings.snapTo` and the [pointerSettings.targetSnapTo](../reference.md#object-pointersettings) the canvas will be positioned so the pointer correctly points to the target.
 
-**Flags**: IR
+The target may also be given as a Canvas, a DOM element, a function returning any of these, or a page rectangle `[left, top, width, height]` for a target that is not a Canvas, such as an element drawn by a grid cell. Use [Canvas.setPointerTarget](#method-canvassetpointertarget) to change it later.
+
+**Flags**: IRW
 
 ---
 ## Attr: Canvas.workflows
@@ -3150,7 +3168,7 @@ Note that the cursor may also be controlled by the following attributes in vario
 *   [Canvas.dragRepositionCursor](#attr-canvasdragrepositioncursor)
 *   [Canvas.edgeCursorMap](#attr-canvasedgecursormap)
 
-If no cursor is explicitly specified for a component, the cursor will be derived from the component's [ancestors](#method-canvasgetparentcanvas). If `cursor` is not explicitly set in the ancestor chain, ["default"](../reference.md#type-cursor) will be used.
+If no cursor is explicitly specified for a component, the cursor will be derived from the component's [ancestors](Canvas_2.md#method-canvasgetparentcanvas). If `cursor` is not explicitly set in the ancestor chain, ["default"](../reference.md#type-cursor) will be used.
 
 ### Groups
 
@@ -3659,7 +3677,7 @@ Valid `dragTarget` values are:
 
 *   `null` (default) \[this widget is its own drag target\]
 *   another widget, or widget ID
-*   `"parent"` drag target is this widget's [parentCanvas](#method-canvasgetparentcanvas)
+*   `"parent"` drag target is this widget's [parentCanvas](Canvas_2.md#method-canvasgetparentcanvas)
 *   `"top"` drag target is this widget's [topElement](#attr-canvastopelement)
 
 Note that for dragging to work as intended, the [Canvas.resizeFrom](#attr-canvasresizefrom) setting on the `dragTarget` must be null or a superset of the [Canvas.resizeFrom](#attr-canvasresizefrom) on this canvas.
@@ -3925,6 +3943,8 @@ Should a pointer be shown? A pointer can be placed on the border to identify the
 
 If a [pointerTarget](#attr-canvaspointertarget) is specified, `showPointer` will be enabled unless it is explicitly set to `false`.
 
+The pointer requires the optional Drawing module. Without it, a warning is logged and the pointer settings are ignored: no pointer is shown and the canvas is not positioned relative to its [Canvas.pointerTarget](#attr-canvaspointertarget).
+
 **Flags**: IRW
 
 ---
@@ -3975,6 +3995,14 @@ See [autoChildren](../kb_topics/autoChildren.md#kb-topic-autochildren) for an ov
 
 ### Description
 Detail settings of the [pointer](#attr-canvasshowpointer) such as where it should be located along the outside of the canvas.
+
+**Flags**: IR
+
+---
+## Attr: Canvas.pointerBase
+
+### Description
+Length of the pointer's base along the edge of the canvas, in pixels. The same meaning applies to all four edges. See [Canvas.pointerDepth](#attr-canvaspointerdepth).
 
 **Flags**: IR
 
@@ -4148,6 +4176,14 @@ Title of the cancelling button in the [export configuration dialog](#method-canv
 ### Groups
 
 - i18nMessages
+
+**Flags**: IR
+
+---
+## Attr: Canvas.pointerPadding
+
+### Description
+Room in pixels, on each side of the pointer's triangle, reserved for its drop shadow and outline. If not set, it is derived from the pointer's shadow (see [PointerSettings.shadow](PointerSettings.md#attr-pointersettingsshadow), [PointerSettings.showShadow](PointerSettings.md#attr-pointersettingsshowshadow)) and outline (see [PointerSettings.borderWidth](PointerSettings.md#attr-pointersettingsborderwidth)), which themselves default to the canvas's own, so this rarely needs to be set. Does not change where the triangle itself is placed, including [PointerSettings.cornerOffset](PointerSettings.md#attr-pointersettingscorneroffset).
 
 **Flags**: IR
 
@@ -4336,7 +4372,7 @@ When nodes are added to an EditContext, should they be masked by setting [EditPr
 ### Description
 Number of pixels the top of the widget is offset down from its default drawing context (either its parent's top-left corner, or the document flow, depending on the value of the [Canvas.position](#attr-canvasposition) property).
 
-Can also be set as a percentage, specified as a String ending in '%', eg, "50%". In this case the top coordinate is considered as a percentage of the specified height of the [parent](#method-canvasgetparentcanvas).
+Can also be set as a percentage, specified as a String ending in '%', eg, "50%". In this case the top coordinate is considered as a percentage of the specified height of the [parent](Canvas_2.md#method-canvasgetparentcanvas).
 
 ### Groups
 
@@ -4583,7 +4619,7 @@ The CSS class applied to this widget as a whole.
 ## Attr: Canvas.snapTo
 
 ### Description
-Position this widget such that it is aligned with ("snapped to") an edge of its [master](#method-canvasgetmastercanvas) (if specified), or its [parent canvas](#method-canvasgetparentcanvas).
+Position this widget such that it is aligned with ("snapped to") an edge of its [master](#method-canvasgetmastercanvas) (if specified), or its [parent canvas](Canvas_2.md#method-canvasgetparentcanvas).
 
 Note that this property also impacts the sizing of this widget. If this widgets size is specified as a percent value, and has no explicit [Canvas.percentSource](#attr-canvaspercentsource), sizing will be calculated based on the size of the [master canvas](#method-canvasgetmastercanvas) when snapTo is set.
 
@@ -5092,7 +5128,7 @@ If `this.canHover` is true, should we show the global hover canvas by default wh
 ## Attr: Canvas.updateTabPositionOnDraw
 
 ### Description
-Should canvases with no [parent canvas](#method-canvasgetparentcanvas) be moved to the end of the TabIndexManager tree on draw()?
+Should canvases with no [parent canvas](Canvas_2.md#method-canvasgetparentcanvas) be moved to the end of the TabIndexManager tree on draw()?
 
 If set to false, the tab-position will not be modified on draw.
 
@@ -6719,7 +6755,19 @@ Vertically scrolls the content of the widget to the end of its content
 ### Description
 This method is executed on draw. Default implementation for top-level widgets ensures this widget is at the end of the tab-sequence.
 
-Has no effect if this canvas is embedded in a [parent](#method-canvasgetparentcanvas).
+Has no effect if this canvas is embedded in a [parent](Canvas_2.md#method-canvasgetparentcanvas).
+
+---
+## Method: Canvas.setPointerTarget
+
+### Description
+Changes the [Canvas.pointerTarget](#attr-canvaspointertarget) and re-positions the pointer and canvas to match. The canvas stops following the previous target. Pass null to stop pointing at a target: the pointer then stays attached to this canvas per its [settings](../reference.md#object-pointersettings).
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| target | [AutoTestLocator](../reference_2.md#type-autotestlocator)|[GlobalId](../reference_2.md#type-globalid)|[Canvas](#type-canvas)|[Element](#type-element)|[Array of int](#type-array-of-int)|[Function](#type-function) | false | — | new target |
 
 ---
 ## Method: Canvas.registerAIService
@@ -8379,9 +8427,9 @@ The default implementation simply returns true.
 ### Description
 Assign a relative tab position for this canvas. The meaning of a "relative" tab position varies depending on where the canvas is in the page.
 
-For canvases with no specified [parent canvas](#method-canvasgetparentcanvas), (or where [Canvas.updateTabPositionOnReparent](#attr-canvasupdatetabpositiononreparent) is false), this method will and move the canvas to the appropriate tab-position among other top level canvases. It will also disable [Canvas.updateTabPositionOnDraw](#attr-canvasupdatetabpositionondraw) so if this method is called before draw, drawing this canvas will not cause its tab position to change.
+For canvases with no specified [parent canvas](Canvas_2.md#method-canvasgetparentcanvas), (or where [Canvas.updateTabPositionOnReparent](#attr-canvasupdatetabpositiononreparent) is false), this method will and move the canvas to the appropriate tab-position among other top level canvases. It will also disable [Canvas.updateTabPositionOnDraw](#attr-canvasupdatetabpositionondraw) so if this method is called before draw, drawing this canvas will not cause its tab position to change.
 
-For canvases embedded in a [Canvas.getParentCanvas](#method-canvasgetparentcanvas), this method will move the canvas to the appropriate tab position among the other children of the parent.  
+For canvases embedded in a [Canvas.getParentCanvas](Canvas_2.md#method-canvasgetparentcanvas), this method will move the canvas to the appropriate tab position among the other children of the parent.  
 **Implementation note:** This is achieved by setting an internal property to indicate the new tab position which will be respected by the default [Canvas.getChildTabPosition](#method-canvasgetchildtabposition) implementation, and calling [Canvas.updateChildTabPositions](#method-canvasupdatechildtabpositions) to implement a reflow. Therefore if [Canvas.getChildTabPosition](#method-canvasgetchildtabposition) has been overridden, this method may have no effect.
 
 As with other APIs related to [tab index management](TabIndexManager.md#class-tabindexmanager), tab indices are treated as a hierarchy by default. By setting the relative tab position of a canvas which is not itself focusable but has focusable descendents, these descendents' tab position will be updated.
@@ -8524,7 +8572,7 @@ Return the right coordinate of this object as rendered, relative to its enclosin
 ## Method: Canvas.getContentElement
 
 ### Description
-Returns the DOM element for this Canvas which contains the [Canvas.contents](#attr-canvascontents), or for [parent components](#method-canvasgetparentcanvas), the DOM elements for any drawn children. This method is provided for the very rare cases where a programmer needs to examine the DOM hierarchy created by a drawn SmartClient component.
+Returns the DOM element for this Canvas which contains the [Canvas.contents](#attr-canvascontents), or for [parent components](Canvas_2.md#method-canvasgetparentcanvas), the DOM elements for any drawn children. This method is provided for the very rare cases where a programmer needs to examine the DOM hierarchy created by a drawn SmartClient component.
 
 Direct manipulation of the DOM elements created by SmartClient components is not supported. SmartClient components should be rendered or cleared using standard methods such as [Canvas.draw](#method-canvasdraw), [Canvas.clear](#method-canvasclear). If direct integration with existing DOM structures is required, this should be achieved via the [Canvas.htmlElement](#attr-canvashtmlelement) attribute, rather than by attempting to move the component's outer element via native browser APIs.  
 The content of SmartClient components' DOM elements should also not be directly manipulated using native browser APIs - standard methods such as [Canvas.setContents](#method-canvassetcontents), [Canvas.addChild](Canvas_2.md#method-canvasaddchild), [Canvas.removeChild](Canvas_2.md#method-canvasremovechild), [Canvas.markForRedraw](#method-canvasmarkforredraw) and [Canvas.redraw](#method-canvasredraw) should be used instead.
@@ -9659,6 +9707,16 @@ By default, components returned by `getHoverComponent()` will not be automatical
 - [Canvas.hoverScreen](#attr-canvashoverscreen)
 
 ---
+## Method: Canvas.getPointerRect
+
+### Description
+Returns the page rectangle covered by the visible part of the pointer (the triangle, not its shadow room), as `[left, top, width, height]`, or null if there is no pointer. Useful for keeping a popover open while the mouse crosses the gap to its target.
+
+### Returns
+
+`[Array of int](#type-array-of-int)` — the pointer's rectangle
+
+---
 ## Method: Canvas.dragStart
 
 ### Description
@@ -9878,6 +9936,16 @@ Note that DataBoundComponents automatically contribute to the ruleContext as des
 - [Criterion.fieldName](Criterion.md#attr-criterionfieldname)
 
 ---
+## Method: Canvas.getPointerApex
+
+### Description
+Returns the page coordinates `[left, top]` of the tip of the pointer, or null if there is no pointer.
+
+### Returns
+
+`[Array of int](#type-array-of-int)` — the pointer's tip
+
+---
 ## Method: Canvas.setDataPath
 
 ### Description
@@ -9977,96 +10045,5 @@ See [Canvas.canAdaptWidth](#attr-canvascanadaptwidth).
 ### Returns
 
 `[Integer](../reference_2.md#type-integer)` — sizeDelta
-
----
-## Method: Canvas.drawn
-
-### Description
-Notification method fired when a canvas has been drawn into the page.
-
----
-## Method: Canvas.setMinWidth
-
-### Description
-Resizes the widget horizontally if required to satisfy the specified [Canvas.minWidth](#attr-canvasminwidth).
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| width | [number](#type-number) | false | — | new minimum width |
-
-### Groups
-
-- sizing
-
----
-## Method: Canvas.setShowShadow
-
-### Description
-Method to update [Canvas.showShadow](#attr-canvasshowshadow).
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| showShadow | [boolean](../reference.md#type-boolean) | false | — | true if the shadow should be visible false if not |
-
-### Groups
-
-- shadow
-
----
-## Method: Canvas.dragResizeStart
-
-### Description
-Executed when resize dragging first starts. No default implementation. Create this handler to set things up for the drag resize.
-
-### Returns
-
-`[Boolean](#type-boolean)` — false to cancel the drag reposition action
-
-### Groups
-
-- widgetEvents
-
-### See Also
-
-- [Canvas.getOffsetX](#method-canvasgetoffsetx)
-- [Canvas.getOffsetY](#method-canvasgetoffsety)
-
-**Flags**: A
-
----
-## Method: Canvas.getParentCanvas
-
-### Description
-Returns the parent of this canvas, if any.
-
-See [containment](../kb_topics/containment.md#kb-topic-component-containment-and-hierarchy) for an overview of parent/child relationships.
-
-### Returns
-
-`[Canvas](#type-canvas)` — the parent canvas, null if none exists.
-
-### Groups
-
-- containment
-
----
-## Method: Canvas.setBackgroundImage
-
-### Description
-Sets the background to an image file given by newImage. This URL should be given as a string relative to the image directory for the page (./images by default).
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| newImage | [SCImgURL](../reference_2.md#type-scimgurl) | false | — | new URL (local to Page image directory) for background image |
-
-### Groups
-
-- appearance
 
 ---

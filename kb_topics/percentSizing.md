@@ -13,7 +13,7 @@ Percentage sizes are resolved to pixel values as follows:
 
 *   If a canvas has a specified [percentSource](../classes/Canvas_1.md#attr-canvaspercentsource), sizing will be a percentage of the size of that widget (see also [Canvas.percentBox](../classes/Canvas_1.md#attr-canvaspercentbox)).
 *   Otherwise, if a canvas has a [master canvas](../classes/Canvas_1.md#method-canvasgetmastercanvas), and [snapTo](../classes/Canvas_1.md#attr-canvassnapto) is set for the widget, sizing will be a percentage of the size of that widget (see also [Canvas.percentBox](../classes/Canvas_1.md#attr-canvaspercentbox)).
-*   Otherwise if this is a child of some other canvas, percentages will be based on the inner size of the [parent canvas](../classes/Canvas_1.md#method-canvasgetparentcanvas)'s viewport. This is the available space inside the parent, taking border, scrollbars etc into account.  
+*   Otherwise if this is a child of some other canvas, percentages will be based on the inner size of the [parent canvas](../classes/Canvas_2.md#method-canvasgetparentcanvas)'s viewport. This is the available space inside the parent, taking border, scrollbars etc into account.  
     If the parent has overflow set to "visible", percentage sizes are based on the inner _specified_ size of the parent rather than the overflowed size.
 *   Otherwise, for top level widgets, sizing is calculated as a percentage of page size.
 

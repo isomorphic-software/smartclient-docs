@@ -445,6 +445,20 @@ Note: if you initialize a Tree with no `root` value, a root node will be auto-cr
 **Flags**: IRW
 
 ---
+## Attr: Tree.nodeCopyMode
+
+### Description
+What a drag-copy ([TreeGrid.dragDataAction](TreeGrid.md#attr-treegriddragdataaction) "copy" on the TreeGrid dragged from) does when the dropped nodes are already in this tree: a drag within the tree, or from another TreeGrid showing the same tree. A drag-move of such nodes reparents them, and a drag from any other component is unaffected.
+
+If unset, a [multi-link tree](#method-treeismultilinktree) adds a link ("addLink") and any other tree refuses the drop ("refuse"). A copy this tree cannot make — "addLink" in a tree that is not multi-link, "duplicate" in one that is not databound or whose primary key is not generated — is refused the same way.
+
+### Groups
+
+- treeGridDrop
+
+**Flags**: IRW
+
+---
 ## Attr: Tree.linkData
 
 ### Description
@@ -671,7 +685,7 @@ The tree itself is not changed. For a databound tree, send the `siblingUpdates` 
 ```
 For an unbound tree, positions are plain numbers, so there is always room: `siblingUpdates` is empty, and the link can be passed to [Tree.add](#method-treeadd).
 
-The position is null if the sibling the new link would follow has no position value.
+The position is null if the sibling the new link would follow has no position value, and in a databound tree when the children it would go between are not loaded: when `parent`'s children have not been loaded at all, or in a [paged](ResultTree.md#attr-resulttreefetchmode) tree, when the rows either side of `index` (or, for whole-number positions, the siblings that would need moving up) are not loaded. Load them first - with [loadChildren()](#method-treeloadchildren), or as scrolling to them would - and ask again. [TreeGrid.transferNodes](TreeGrid.md#method-treegridtransfernodes) does this itself.
 
 ### Parameters
 

@@ -22,7 +22,7 @@ In addition to parent-child relationships, SmartClient components support [maste
 - [Canvas.deparent](../classes/Canvas_2.md#method-canvasdeparent)
 - [Canvas.removeChild](../classes/Canvas_2.md#method-canvasremovechild)
 - [Canvas.addPeer](../classes/Canvas_1.md#method-canvasaddpeer)
-- [Canvas.getParentCanvas](../classes/Canvas_1.md#method-canvasgetparentcanvas)
+- [Canvas.getParentCanvas](../classes/Canvas_2.md#method-canvasgetparentcanvas)
 - [Canvas.getMasterCanvas](../classes/Canvas_1.md#method-canvasgetmastercanvas)
 - [Canvas.getParentElements](../classes/Canvas_1.md#method-canvasgetparentelements)
 - [Canvas.contains](../classes/Canvas_1.md#method-canvascontains)

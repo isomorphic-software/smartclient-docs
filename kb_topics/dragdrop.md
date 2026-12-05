@@ -27,10 +27,12 @@ Dragging objects and dropping them onto other objects
 - [Canvas.shouldDragScroll](../classes/Canvas_1.md#method-canvasshoulddragscroll)
 - [Canvas.willAcceptDrop](../classes/Canvas_1.md#method-canvaswillacceptdrop)
 - [Canvas.getHSnapPosition](../classes/Canvas_1.md#method-canvasgethsnapposition)
+- [DataBoundComponent.shouldTransferFolder](../classes/DataBoundComponent.md#method-databoundcomponentshouldtransferfolder)
 - [DataBoundComponent.transferRecords](../classes/DataBoundComponent.md#method-databoundcomponenttransferrecords)
 - [DataBoundComponent.transferSelectedData](../classes/DataBoundComponent.md#method-databoundcomponenttransferselecteddata)
 - [ListGrid.transferSelectedData](../classes/ListGrid_2.md#method-listgridtransferselecteddata)
 - [TileGrid.transferSelectedData](../classes/TileGrid.md#method-tilegridtransferselecteddata)
+- [ColumnTree.shouldTransferFolder](../classes/ColumnTree.md#method-columntreeshouldtransferfolder)
 - [ColumnTree.folderDrop](../classes/ColumnTree.md#method-columntreefolderdrop)
 - [ColumnTree.transferNodes](../classes/ColumnTree.md#method-columntreetransfernodes)
 - [Window.keepInParentRect](../classes/Window.md#attr-windowkeepinparentrect)
@@ -78,6 +80,7 @@ Dragging objects and dropping them onto other objects
 - [ListGrid.canDropInEmptyArea](../classes/ListGrid_1.md#attr-listgridcandropinemptyarea)
 - [TreeGrid.manyItemsImage](../classes/TreeGrid.md#attr-treegridmanyitemsimage)
 - [TileGrid.tileDragAppearance](../classes/TileGrid.md#attr-tilegridtiledragappearance)
+- [ColumnTree.transferFolderDescendants](../classes/ColumnTree.md#attr-columntreetransferfolderdescendants)
 - [ColumnTree.canDragRecordsOut](../classes/ColumnTree.md#attr-columntreecandragrecordsout)
 
 ---

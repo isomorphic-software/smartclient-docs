@@ -39,7 +39,7 @@ Properties defining an object's appearance
 - [Canvas.setBorderRadius](../classes/Canvas_1.md#method-canvassetborderradius)
 - [Canvas.setPadding](../classes/Canvas_2.md#method-canvassetpadding)
 - [Canvas.setBackgroundColor](../classes/Canvas_1.md#method-canvassetbackgroundcolor)
-- [Canvas.setBackgroundImage](../classes/Canvas_1.md#method-canvassetbackgroundimage)
+- [Canvas.setBackgroundImage](../classes/Canvas_2.md#method-canvassetbackgroundimage)
 - [Canvas.setBorder](../classes/Canvas_1.md#method-canvassetborder)
 - [Canvas.setStyleName](../classes/Canvas_1.md#method-canvassetstylename)
 - [Canvas.setIsGroup](../classes/Canvas_1.md#method-canvassetisgroup)

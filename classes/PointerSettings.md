@@ -17,6 +17,8 @@ By default, the pointer will show the same shadow as its parent canvas. Set `sho
 ### Description
 Specifies the amount of offset in pixels from the corner to position the pointer when [PointerSettings.snapTo](#attr-pointersettingssnapto) is TL, TR, BL or BR. This is useful for a canvas with a rounded corner.
 
+If not specified, the offset is the canvas's CSS `border-radius` at that corner plus [PointerSettings.cornerMargin](#attr-pointersettingscornermargin), so the pointer attaches to the straight part of the edge.
+
 **Flags**: IR
 
 ---
@@ -42,6 +44,22 @@ For example if `snapTo` is specified as `"L"` and `snapOffsetLeft` is set to 6, 
 
 ### Description
 By default, the pointer will assume the same color as its parent canvas. Set this attribute to enforce a custom color for the pointer.
+
+**Flags**: IR
+
+---
+## Attr: PointerSettings.cornerMargin
+
+### Description
+When [PointerSettings.cornerOffset](#attr-pointersettingscorneroffset) is not set and the canvas has a rounded corner next to the pointer, the number of pixels of straight edge kept between the end of the corner's curve and the pointer's base, so the pointer does not meet the curve exactly where it ends. Not used for a canvas with square corners.
+
+**Flags**: IR
+
+---
+## Attr: PointerSettings.shadow
+
+### Description
+CSS `box-shadow` value used for the pointer's shadow. By default the pointer uses the shadow of its parent canvas. Only the first shadow of a comma-separated list is used.
 
 **Flags**: IR
 
@@ -77,6 +95,14 @@ Note that [PointerSettings.targetOffsetInto](#attr-pointersettingstargetoffsetin
 **Flags**: IR
 
 ---
+## Attr: PointerSettings.moveCanvas
+
+### Description
+If false, the canvas is not moved to line the pointer up with the [Canvas.pointerTarget](Canvas_1.md#attr-canvaspointertarget): the pointer is positioned relative to the canvas by [PointerSettings.snapTo](#attr-pointersettingssnapto) only. This is for applications that position the canvas themselves.
+
+**Flags**: IR
+
+---
 ## Attr: PointerSettings.snapOffsetTop
 
 ### Description
@@ -91,6 +117,22 @@ For example if `snapTo` is specified as `"T"` and `snapOffsetTop` is set to 6, t
 ### See Also
 
 - [PointerSettings.snapTo](#attr-pointersettingssnapto)
+
+**Flags**: IR
+
+---
+## Attr: PointerSettings.edgeMargin
+
+### Description
+If set, and the canvas is positioned by a [Canvas.pointerTarget](Canvas_1.md#attr-canvaspointertarget), the canvas is kept on the page with at least this many pixels clear of the page edges. If the placement from [PointerSettings.snapTo](#attr-pointersettingssnapto) would not fit, the other sides of the canvas are tried (opposite side first), and if none fits the canvas slides along the pointer's edge while the pointer slides the other way to keep touching the target. If the pointer still cannot reach the target, it is hidden. If null, the canvas may extend off the page.
+
+**Flags**: IR
+
+---
+## Attr: PointerSettings.borderWidth
+
+### Description
+Width in pixels of the outline drawn along the two outer edges of the pointer. By default this is the width of the parent canvas's CSS border on the edge the pointer attaches to; if there is none, the pointer is not outlined.
 
 **Flags**: IR
 
@@ -142,6 +184,24 @@ Note that [PointerSettings.targetOffsetInto](#attr-pointersettingstargetoffsetin
 
 - [PointerSettings.targetSnapTo](#attr-pointersettingstargetsnapto)
 - [PointerSettings.targetOffsetInto](#attr-pointersettingstargetoffsetinto)
+
+**Flags**: IR
+
+---
+## Attr: PointerSettings.overlap
+
+### Description
+Number of pixels the pointer's base extends over the parent canvas, covering the canvas's border where the two meet so that the join is seamless. Never less than the width of the border on the edge the pointer attaches to.
+
+On a [Window](Window.md#class-window) the default is the width of that border, so that the pointer does not paint over the header or frame just inside it.
+
+**Flags**: IR
+
+---
+## Attr: PointerSettings.borderColor
+
+### Description
+Color of the outline drawn along the two outer edges of the pointer. By default this is the color of the parent canvas's CSS border on the edge the pointer attaches to. The pointer's base is never outlined, so the pointer joins the canvas seamlessly.
 
 **Flags**: IR
 

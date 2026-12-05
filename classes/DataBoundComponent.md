@@ -2717,6 +2717,41 @@ Update [DataBoundComponent.autoRefreshPollingInterval](#attr-databoundcomponenta
 | interval | [Integer](../reference_2.md#type-integer) | false | — | new polling interval in ms |
 
 ---
+## Method: DataBoundComponent.shouldTransferFolder
+
+### Description
+Called for each folder of a tree dropped into this [ListGrid](ListGrid_1.md#class-listgrid) or [TileGrid](TileGrid.md#class-tilegrid), to decide whether that folder is transferred. A list has no place for a folder's descendants, so a transferred folder arrives as just that one record. A refused folder is left where it is, in the source even for a drag-move, and the rest of the drop goes ahead.
+
+The default implementation decides by whether the folder has descendants and whether the drag copies or moves (the [dragDataAction](#attr-databoundcomponentdragdataaction) of the component dragged from):
+
+*   a folder with no descendants is transferred, whether drag-copied or drag-moved;
+*   when drag-copying, a folder with descendants is transferred as just that one record, leaving its descendants in the tree;
+*   when drag-moving from a [multi-link tree](Tree.md#method-treeismultilinktree), a folder with descendants is transferred: the move removes only the link that places the folder where it was dragged from, so the folder keeps its descendants;
+*   when drag-moving from any other tree, a folder with descendants is refused: its descendants cannot come with it, and the tree would remove them with the folder (a tree that is not databound) or keep them without their folder (a databound tree).
+
+A folder whose children have not been loaded is assumed to have descendants. A tree that loads on demand assumes a node is a folder unless its record says otherwise (see [ResultTree.defaultIsFolder](ResultTree.md#attr-resulttreedefaultisfolder)). This means that, if the source Tree does not correctly set the [isFolderProperty](Tree.md#attr-treeisfolderproperty), a leaf that has not been opened is also treated as a folder.
+
+Override this method to provide your own logic to decide whether a folder should be transferred, calling `Super` for the default decision if you need it
+
+For a [TreeGrid](TreeGrid.md#class-treegrid) or [ColumnTree](ColumnTree.md#class-columntree), see [TreeGrid.shouldTransferFolder](TreeGrid.md#method-treegridshouldtransferfolder).
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| folder | [TreeNode](#type-treenode) | false | — | the dropped folder, as dragged |
+| sourceWidget | [Canvas](#type-canvas) | false | — | the component the folder was dragged from |
+| hasDescendants | [Boolean](#type-boolean) | false | — | whether the folder has, or may have, descendants |
+
+### Returns
+
+`[Boolean](#type-boolean)` — true to transfer the folder, false to leave it
+
+### Groups
+
+- dragdrop
+
+---
 ## Method: DataBoundComponent.disableHilite
 
 ### Description

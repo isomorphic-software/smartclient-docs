@@ -5198,7 +5198,7 @@ This method fires slightly after the transition is visually complete (deferred b
 
 Only fires when [ListGrid.preRender](ListGrid_1.md#attr-listgridprerender) is `"data"` or `"structure"`. Does not fire when preRender is `"none"`.
 
-For grids that do not use [ListGrid.preRender](ListGrid_1.md#attr-listgridprerender), the standard [drawn()](Canvas_1.md#method-canvasdrawn) notification indicates when the grid's HTML has rendered. When preRender IS enabled, `drawn()` fires when the canvas preview is first shown (before the HTML body), so use this method instead to detect the HTML transition.
+For grids that do not use [ListGrid.preRender](ListGrid_1.md#attr-listgridprerender), the standard [drawn()](Canvas_2.md#method-canvasdrawn) notification indicates when the grid's HTML has rendered. When preRender IS enabled, `drawn()` fires when the canvas preview is first shown (before the HTML body), so use this method instead to detect the HTML transition.
 
 ### Groups
 

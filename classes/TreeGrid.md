@@ -876,6 +876,29 @@ For dataBound treeGrids this specifies the [ResultTree.autoPreserveOpenState](Re
 **Flags**: IR
 
 ---
+## Attr: TreeGrid.transferFolderDescendants
+
+### Description
+Whether a folder with descendants, dropped into this [databound](#attr-treegriddatasource) TreeGrid from a component showing other data, is transferred together with its descendants. By default such a drop is refused for that folder (see [TreeGrid.shouldTransferFolder](#method-treegridshouldtransferfolder)), since transferring a subtree between datasets is a heavyweight operation that a single drag gives no sense of:
+
+*   every descendant is read from the source (fetched, where not yet loaded) and added here, one tree level at a time where this DataSource generates new keys - so a large subtree means many requests and a long wait;
+*   the records are new records here. A drag-move then removes them from a databound source, so anything else that refers to them there is left referring to removed records;
+*   the requests of different levels are separate transactions, so a failure part way through leaves part of the subtree added;
+*   from a [multi-link tree](Tree.md#method-treeismultilinktree), each node is copied once per place it appears in the subtree, and a move removes only the place dragged from.
+
+Set it where these are acceptable, or decide per folder in an override of `shouldTransferFolder()`. Folders dropped into a TreeGrid that is not databound always bring their descendants.
+
+### Groups
+
+- treeGridDrop
+
+### See Also
+
+- [TreeGrid.shouldTransferFolder](#method-treegridshouldtransferfolder)
+
+**Flags**: IRW
+
+---
 ## Attr: TreeGrid.cantDragIntoSelfMessage
 
 ### Description
@@ -1886,6 +1909,34 @@ During a drag-and-drop interaction, this method returns the set of node occurren
 - data
 
 **Flags**: A
+
+---
+## Method: TreeGrid.shouldTransferFolder
+
+### Description
+Called for each folder dropped into this [databound](#attr-treegriddatasource) TreeGrid from a component showing other data (see [treeGridDrop](../kb_topics/treeGridDrop.md#kb-topic-treegrid-drag-and-drop)), to decide whether that folder is transferred. If it is, its descendants are transferred with it; if not, it is left where it is - in the source, even for a drag-move - and the rest of the drop goes ahead.
+
+The default implementation transfers a folder that has no descendants, and one that does only if [TreeGrid.transferFolderDescendants](#attr-treegridtransferfolderdescendants) is set. A folder whose children have not been loaded is taken to have descendants. A tree that loads on demand takes a node to be a folder unless its record says otherwise (see [ResultTree.defaultIsFolder](ResultTree.md#attr-resulttreedefaultisfolder)), so without that, a leaf that has not been opened is treated as such a folder too. Override it to decide by other means - for example, by a value the server sets on records that may be transferred - calling `Super` for the default decision where that applies.
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| folder | [TreeNode](#type-treenode) | false | — | the dropped folder, as dragged |
+| sourceWidget | [Canvas](#type-canvas) | false | — | the component the folder was dragged from |
+| hasDescendants | [Boolean](#type-boolean) | false | — | whether the folder has, or may have, descendants |
+
+### Returns
+
+`[Boolean](#type-boolean)` — true to transfer the folder and its descendants, false to leave it
+
+### Groups
+
+- treeGridDrop
+
+### See Also
+
+- [TreeGrid.transferFolderDescendants](#attr-treegridtransferfolderdescendants)
 
 ---
 ## Method: TreeGrid.transferDragData

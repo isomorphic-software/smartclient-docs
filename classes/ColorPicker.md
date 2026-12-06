@@ -340,6 +340,18 @@ The title for the hex color field in the complex chooser.
 **Flags**: IR
 
 ---
+## Attr: ColorPicker.title
+
+### Description
+Title for the ColorPicker window.
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IRW
+
+---
 ## Attr: ColorPicker.harmonyRow
 
 ### Description

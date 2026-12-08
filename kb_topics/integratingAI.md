@@ -41,6 +41,13 @@ Bedrock integration requies a couple of additional `server.properties` entries, 
 *   `**Bedrock.api.aws.region**` Like other AWS services, Bedrock is a regional service, so we must connect to the endpoint of the region where you want the inference to run. Provide a valid AWS region in this property - for example `us-east-2` or `eu-central-1`
 *   `**Bedrock.api.model**` As mentioned above, Bedrock itself is not an AI model, so you must provide the name of the model to use. This must be a valid modelId or ARN that you have access to through the AWS account associated with your API key. This is not a completely straightforward topic and you should consult AWS Bedrock documentation to work out the correct modelId or ARN to specify
 
+#### Google Gemini
+The built-in Google engines call Google's Gemini API using the API key in the `Gemini.api.key` server property. A key can be created in [Google AI Studio](https://aistudio.google.com/apikey).
+
+Most of them are named for the Google model they call, such as `"gemini-4-hydrogen"`. The exception is `"gemini-pro"`, whose ID does not determine which Google model is called. That is set by a second `server.properties` entry:
+
+*   `**Gemini.api.model**` The model code of the Gemini model to use. This can be any model from Google's [model list](https://ai.google.dev/gemini-api/docs/models) that supports `generateContent` with text and image input. The default is `gemini-flash-lite-latest`, an alias that Google keeps pointed at its current Flash-Lite model, its fastest and least expensive. Google retires individual models on a regular schedule, after which requests naming them fail; set this property to a specific model code if you want a more capable model or would rather choose when your application changes model, and plan to update it as models are retired
+
 #### Adding your own AIEngine
 If the built-in [AI Engines](../classes/AIEngine.md#class-aiengine) aren't enough, even with Bedrock support, you can implement your own for the generative AI service that you would like to use, and [register](../classes/AI.md#classmethod-airegisterengine) it with the Framework. You can then set your engine's ID into [AI.defaultEngineId](../classes/AI.md#classattr-aidefaultengineid).
 

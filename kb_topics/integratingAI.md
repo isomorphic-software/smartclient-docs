@@ -33,7 +33,7 @@ Note that this engine does not support vision requests.
 | "o3" | OpenAI | o3 |
 | "o3-mini" | OpenAI | o3-mini |
 | "o4-mini" | OpenAI | o4-mini |
-| "gemini-pro" | Google | Gemini Pro & Gemini Pro Vision | You must obtain an API key having access to these models from: https://makersuite.google.com/app/apikey?authuser=1Then, the value of server configuration property Gemini.api.key must be set to your API key. |
+| "gemini-pro" | Google | Gemini | You must obtain an API key from: https://aistudio.google.com/apikeyThen, the value of server configuration property Gemini.api.key must be set to your API key.The Google model called is set by the server configuration property Gemini.api.model, which can be any model code from Google's model list that supports generateContent with text and image input. The default is gemini-flash-lite-latest, an alias that Google keeps pointed at its current Flash-Lite model. Google retires individual models on a regular schedule, after which requests naming them fail; set this property to a specific model code if you want a more capable model or would rather choose when your application changes model, and plan to update it as models are retired. |
 
 Note: The AI services corresponding to the IDs in AntiqueWhite do not support vision requests.
 

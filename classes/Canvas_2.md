@@ -101,7 +101,7 @@ Sets the background to an image file given by newImage. This URL should be given
 
 | Name | Type | Optional | Default | Description |
 |------|------|----------|---------|-------------|
-| newImage | [SCImgURL](../reference_2.md#type-scimgurl) | false | — | new URL (local to Page image directory) for background image |
+| newImage | [SCImgURL](../reference.md#type-scimgurl) | false | — | new URL (local to Page image directory) for background image |
 
 ### Groups
 

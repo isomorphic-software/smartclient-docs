@@ -71,6 +71,10 @@ Note that
 ### Description
 This message will be displayed as a single, disabled option in any empty menu/submenu created from this item's data tree.
 
+### Groups
+
+- i18nMessages
+
 **Flags**: IRA
 
 ---

@@ -22,6 +22,30 @@ Custom validators can be reused on the client by adding them to the global valid
 - [ValidatorType](../reference.md#type-validatortype)
 
 ---
+## ClassAttr: Validator.notAFunction
+
+### Description
+Default error message to display when standard `isFunction` type validator returns false.
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IRA
+
+---
+## ClassAttr: Validator.notAColor
+
+### Description
+Default error message to display when standard `isColor` type validator returns false.
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IRA
+
+---
 ## ClassAttr: Validator.DISABLED
 
 ### Description
@@ -36,6 +60,18 @@ A declared value of the enum type [FieldAppearance](../reference_2.md#type-field
 A declared value of the enum type [FieldAppearance](../reference_2.md#type-fieldappearance).
 
 **Flags**: R
+
+---
+## ClassAttr: Validator.mustBeUnique
+
+### Description
+Default error message to display when standard `isUnique` type validator returns false.
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IRA
 
 ---
 ## ClassAttr: Validator.mustBeGreaterThan
@@ -136,6 +172,18 @@ A declared value of the enum type [FieldAppearance](../reference_2.md#type-field
 **Flags**: R
 
 ---
+## ClassAttr: Validator.requiredFile
+
+### Description
+Default error message to display for a required [UploadItem](UploadItem.md#class-uploaditem) or [FileItem](FileItem.md#class-fileitem) when no file is selected for upload or the selected file is empty.
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IRA
+
+---
 ## ClassAttr: Validator.notARelativeDate
 
 ### Description
@@ -188,6 +236,18 @@ Default error message to display when standard `lengthRange` type validator retu
 
 ### Description
 Default error message to display when the standard `isDateOrRelativeDate` type validator returns false.
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IRA
+
+---
+## ClassAttr: Validator.notATime
+
+### Description
+Default error message to display when standard `isTime` type validator returns false.
 
 ### Groups
 
@@ -482,7 +542,7 @@ For validators of type "serverCustom" only: a scriptlet in any supported JSR223 
 ```
 The scriptlet should return a boolean true or false value - failing to return a value will be considered a false result (validator failed). If your expression is syntactically invalid, an exception is thrown and the error message is displayed in the client.
 
-See [serverScript](../kb_topics/serverScript.md#kb-topic-server-scripting) for general information on Server Scripting and JSR223, and [velocitySupport](../kb_topics/velocitySupport.md#kb-topic-velocity-context-variables) for general information on Velocity support, and also see below for special rules for Velocity.
+See [serverScript](../kb_topics/serverScript.md#kb-topic-server-scripting) for general information on Server Scripting and JSR223, and [velocitySupport](#kb-topic-velocitysupport) for general information on Velocity support, and also see below for special rules for Velocity.
 
 **Available variables** The following variables are available in a `serverCondition`:
 

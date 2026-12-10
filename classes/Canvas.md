@@ -1430,6 +1430,14 @@ If a [grouping frame](#attr-canvasisgroup) is being shown then border is derived
 **Flags**: IRW
 
 ---
+## Attr: Canvas.pointerDepth
+
+### Description
+How far the pointer's apex projects from the edge of the canvas, in pixels. The same meaning applies to all four edges. The pointer is drawn, not styled, so no CSS needs to change along with this value.
+
+**Flags**: IR
+
+---
 ## Attr: Canvas.snapAlignCenterLineStyle
 
 ### Description
@@ -1464,6 +1472,14 @@ If this widget has dragAppearance `"target"`, this value specifies the opacity t
 - dragdrop
 
 **Flags**: IRWA
+
+---
+## Attr: Canvas.pointerEdge
+
+### Description
+The edge of this canvas that the pointer is on ("T", "B", "L" or "R"), as resolved the last time the pointer was positioned, including when [PointerSettings.snapTo](PointerSettings.md#attr-pointersettingssnapto) was chosen automatically. Null until then.
+
+**Flags**: R
 
 ---
 ## Attr: Canvas.backgroundPosition
@@ -2815,7 +2831,9 @@ This property in conjunction with the [pointerSettings.snapTo](../reference.md#o
 
 Depending on the `pointerSettings.snapTo` and the [pointerSettings.targetSnapTo](../reference.md#object-pointersettings) the canvas will be positioned so the pointer correctly points to the target.
 
-**Flags**: IR
+The target may also be given as a Canvas, a DOM element, a function returning any of these, or a page rectangle `[left, top, width, height]` for a target that is not a Canvas, such as an element drawn by a grid cell. Use [Canvas.setPointerTarget](#method-canvassetpointertarget) to change it later.
+
+**Flags**: IRW
 
 ---
 ## Attr: Canvas.workflows
@@ -3567,6 +3585,8 @@ Should a pointer be shown? A pointer can be placed on the border to identify the
 
 If a [pointerTarget](#attr-canvaspointertarget) is specified, `showPointer` will be enabled unless it is explicitly set to `false`.
 
+The pointer requires the optional Drawing module. Without it, a warning is logged and the pointer settings are ignored: no pointer is shown and the canvas is not positioned relative to its [Canvas.pointerTarget](#attr-canvaspointertarget).
+
 **Flags**: IRW
 
 ---
@@ -3617,6 +3637,14 @@ See [autoChildren](../kb_topics/autoChildren.md#kb-topic-autochildren) for an ov
 
 ### Description
 Detail settings of the [pointer](#attr-canvasshowpointer) such as where it should be located along the outside of the canvas.
+
+**Flags**: IR
+
+---
+## Attr: Canvas.pointerBase
+
+### Description
+Length of the pointer's base along the edge of the canvas, in pixels. The same meaning applies to all four edges. See [Canvas.pointerDepth](#attr-canvaspointerdepth).
 
 **Flags**: IR
 
@@ -3780,6 +3808,14 @@ Automatically generated IDs will be unique as long as the canvases they refer to
 This attribute denotes the name of a property to use as a [Canvas.getDefiningPropertyName](#method-canvasgetdefiningpropertyname) for this property when generating and resolving [AutoTest locators with search segments](../reference_2.md#type-autotestlocator).
 
 **Flags**: IRWA
+
+---
+## Attr: Canvas.pointerPadding
+
+### Description
+Room in pixels, on each side of the pointer's triangle, reserved for its drop shadow and outline. If not set, it is derived from the pointer's shadow (see [PointerSettings.shadow](PointerSettings.md#attr-pointersettingsshadow), [PointerSettings.showShadow](PointerSettings.md#attr-pointersettingsshowshadow)) and outline (see [PointerSettings.borderWidth](PointerSettings.md#attr-pointersettingsborderwidth)), which themselves default to the canvas's own, so this rarely needs to be set. Does not change where the triangle itself is placed, including [PointerSettings.cornerOffset](PointerSettings.md#attr-pointersettingscorneroffset).
+
+**Flags**: IR
 
 ---
 ## Attr: Canvas.visibility
@@ -5934,6 +5970,18 @@ Vertically scrolls the content of the widget to the end of its content
 This method is executed on draw. Default implementation for top-level widgets ensures this widget is at the end of the tab-sequence.
 
 Has no effect if this canvas is embedded in a [parent](#method-canvasgetparentcanvas).
+
+---
+## Method: Canvas.setPointerTarget
+
+### Description
+Changes the [Canvas.pointerTarget](#attr-canvaspointertarget) and re-positions the pointer and canvas to match. The canvas stops following the previous target. Pass null to stop pointing at a target: the pointer then stays attached to this canvas per its [settings](../reference.md#object-pointersettings).
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| target | [AutoTestLocator](../reference_2.md#type-autotestlocator)|[GlobalId](../reference_2.md#type-globalid)|[Canvas](#type-canvas)|[Element](#type-element)|[Array of int](#type-array-of-int)|[Function](#type-function) | false | — | new target |
 
 ---
 ## Method: Canvas.getScrollWidth
@@ -8637,6 +8685,16 @@ By default, components returned by `getHoverComponent()` will not be automatical
 - [Canvas.hoverScreen](#attr-canvashoverscreen)
 
 ---
+## Method: Canvas.getPointerRect
+
+### Description
+Returns the page rectangle covered by the visible part of the pointer (the triangle, not its shadow room), as `[left, top, width, height]`, or null if there is no pointer. Useful for keeping a popover open while the mouse crosses the gap to its target.
+
+### Returns
+
+`[Array of int](#type-array-of-int)` — the pointer's rectangle
+
+---
 ## Method: Canvas.dragStart
 
 ### Description
@@ -8851,6 +8909,16 @@ Note that DataBoundComponents automatically contribute to the ruleContext as des
 | fieldName | [String](#type-string) | true | — | field name within DataSource defining the data type for a singular value (i.e. not a Record and not an Array of Records) |
 
 ---
+## Method: Canvas.getPointerApex
+
+### Description
+Returns the page coordinates `[left, top]` of the tip of the pointer, or null if there is no pointer.
+
+### Returns
+
+`[Array of int](#type-array-of-int)` — the pointer's tip
+
+---
 ## Method: Canvas.setDataPath
 
 ### Description
@@ -8988,6 +9056,19 @@ Method to update [Canvas.showShadow](#attr-canvasshowshadow).
 ### Groups
 
 - shadow
+
+---
+## Method: Canvas.pointerPositioned
+
+### Description
+Notification fired each time the pointer is positioned. Does nothing by default.
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| edge | [String](#type-string) | false | — | the edge of this canvas the pointer is on: "T", "B", "L" or "R" |
+| pointerRect | [Array of int](#type-array-of-int) | false | — | the pointer's page rectangle, see [Canvas.getPointerRect](#method-canvasgetpointerrect) |
 
 ---
 ## Method: Canvas.dragResizeStart

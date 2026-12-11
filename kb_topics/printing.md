@@ -30,7 +30,7 @@ Note that the [CubeGrid](../classes/CubeGrid.md#class-cubegrid) component does n
 - [CubeGrid.getPrintHTML](../classes/CubeGrid.md#method-cubegridgetprinthtml)
 - [FacetChart.getPrintHTML](../classes/FacetChart.md#method-facetchartgetprinthtml)
 - [Canvas.getPrintHTML](../classes/Canvas_1.md#method-canvasgetprinthtml)
-- [Canvas.print](../classes/Canvas_1.md#method-canvasprint)
+- [Canvas.print](../classes/Canvas_2.md#method-canvasprint)
 - [DrawPane.getPrintHTML](../classes/DrawPane.md#method-drawpanegetprinthtml)
 - [FormItem.getPrintValueIconStyle](../classes/FormItem.md#method-formitemgetprintvalueiconstyle)
 - [FormItem.getPrintValueIcon](../classes/FormItem.md#method-formitemgetprintvalueicon)

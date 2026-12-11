@@ -140,7 +140,7 @@ Returns an array of identifiers for all currently subscribed channels on this cl
 ### Description
 Send data to one or more channels, by sending the data to the server, where it is expected to be delivered to any other browser subscribed to the same channel.
 
-Data can be any nested structure of primitive types (String, Date, Number) or compound data structure consisting of Arrays and Objects containing primitive types. The optional callback fires when the message has been successfully sent, or if an error occurs.
+Data can be any nested structure of primitive types (String, Date, Number) or compound data structure consisting of Arrays and Objects containing primitive types. The optional callback fires when the message has been successfully sent, or if an error occurs. When the message is sent over a [WebSocket](#classattr-messagingusewebsocket) the server does not acknowledge it, so the callback fires as soon as the message has been handed to the socket, with an [RPCResponse](RPCResponse.md#class-rpcresponse) whose [status](RPCResponse.md#attr-rpcresponsestatus) is [RPCResponse.STATUS_SUCCESS](RPCResponse.md#classattr-rpcresponsestatus_success) and that carries no data.
 
 ### Parameters
 

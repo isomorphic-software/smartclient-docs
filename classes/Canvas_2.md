@@ -4,6 +4,117 @@
 
 ---
 
+## Method: Canvas.getPointerApex
+
+### Description
+Returns the page coordinates `[left, top]` of the tip of the pointer, or null if there is no pointer.
+
+### Returns
+
+`[Array of int](#type-array-of-int)` — the pointer's tip
+
+---
+## Method: Canvas.setDataPath
+
+### Description
+Setter for the [Canvas.dataPath](Canvas_1.md#attr-canvasdatapath) attribute. This method may be called directly at runtime to set the dataPath on a component, and will also be re-run automatically whenever a canvas' parent changes due to a call to addChild(). This method handles automatically binding the component to the appropriate valuesManager if necessary.
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| dataPath | [DataPath](../reference_2.md#type-datapath) | false | — | new dataPath |
+
+---
+## Method: Canvas.getSnapEdge
+
+### Description
+Return the snapEdge value of this object
+
+### Returns
+
+`[String](#type-string)` — snapEdge
+
+### Groups
+
+- snapPositioning
+
+---
+## Method: Canvas.setHtmlPosition
+
+### Description
+Setter for the [Canvas.htmlPosition](Canvas_1.md#attr-canvashtmlposition).
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| element | [DrawPosition](../reference_2.md#type-drawposition) | false | — | New htmlPosition for this canvas |
+
+### Groups
+
+- htmlElement
+
+---
+## Method: Canvas.print
+
+### Description
+Generate and show a [PrintWindow](PrintWindow.md#class-printwindow) containing a [PrintCanvas](PrintCanvas.md#class-printcanvas) showing a printable view of this component.
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| printProperties | [PrintProperties](#type-printproperties) | true | — | PrintProperties object for customizing the print HTML output |
+| printWindowProperties | [PrintWindow Properties](#type-printwindow-properties) | true | — | Properties to apply to the generated print window. |
+| callback | [Callback](../reference.md#type-callback) | true | — | callback to fire when the print preview canvas has been populated with the printable HTML. This callback takes 2 parameters: `printPreview` - a pointer to the generated print canvas shown in the body of the print window. `printWindow` - a pointer to the generated print window and |
+
+### Groups
+
+- printing
+
+### See Also
+
+- [Canvas.showPrintPreview](Canvas.md#classmethod-canvasshowprintpreview)
+
+---
+## Method: Canvas.intersects
+
+### Description
+Returns true if the rectangles of this widget and the specified widget overlap.
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| other | [Canvas](#type-canvas) | false | — | other canvas to test for intersection |
+
+### Returns
+
+`[Boolean](#type-boolean)` — true if this canvas intersects other; false otherwise
+
+### Groups
+
+- positioning
+
+---
+## Method: Canvas.adaptHeightBy
+
+### Description
+See [Canvas.canAdaptWidth](Canvas_1.md#attr-canvascanadaptwidth).
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| pixelDifference | [Integer](../reference_2.md#type-integer) | false | — | surplus (if positive) or overflow (if negative) |
+| unadaptedHeight | [Integer](../reference_2.md#type-integer) | false | — | height of member currently assumed by parent layout |
+
+### Returns
+
+`[Integer](../reference_2.md#type-integer)` — sizeDelta
+
+---
 ## Method: Canvas.drawn
 
 ### Description

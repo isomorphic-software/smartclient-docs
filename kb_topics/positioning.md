@@ -31,7 +31,7 @@ Horizontal and vertical location on the page
 - [Canvas.getPageBottom](../classes/Canvas_1.md#method-canvasgetpagebottom)
 - [Canvas.containsPoint](../classes/Canvas_1.md#method-canvascontainspoint)
 - [Canvas.visibleAtPoint](../classes/Canvas_2.md#method-canvasvisibleatpoint)
-- [Canvas.intersects](../classes/Canvas_1.md#method-canvasintersects)
+- [Canvas.intersects](../classes/Canvas_2.md#method-canvasintersects)
 - [Canvas.intersectsRect](../classes/Canvas_1.md#method-canvasintersectsrect)
 - [Canvas.encloses](../classes/Canvas_1.md#method-canvasencloses)
 - [Canvas.enclosesRect](../classes/Canvas_1.md#method-canvasenclosesrect)

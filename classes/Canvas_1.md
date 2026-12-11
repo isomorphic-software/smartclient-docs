@@ -380,6 +380,18 @@ A declared value of the enum type [ImageStyle](../reference.md#type-imagestyle).
 **Flags**: R
 
 ---
+## Attr: Canvas.keyFigureCalculationTitle
+
+### Description
+Header of the "Calculated as" column in the cover sheet's "Key figures" block (see [Canvas.keyFiguresTitle](#attr-canvaskeyfigurestitle)), stating how each KPI value was aggregated (e.g. "Sum of Monthly Cost") so a reader can reconcile it against the detail sheets of the workbook produced by [Canvas.exportDescendantData](#method-canvasexportdescendantdata).
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IR
+
+---
 ## Attr: Canvas.locatePeersType
 
 ### Description
@@ -1086,7 +1098,7 @@ Number of pixels the cursor needs to move before the EventHandler starts a drag 
 ## Attr: Canvas.allSheetsMessage
 
 ### Description
-Shown in the cover-sheet filter table for a filter that narrows every data sheet.
+Shown in the "Applies to" column (see [Canvas.filterAppliesToTitle](#attr-canvasfilterappliestotitle)) of the cover sheet's "Filters applied" table for a filter that narrows every exported component, in place of listing them all. Part of the workbook produced by [Canvas.exportDescendantData](#method-canvasexportdescendantdata).
 
 ### Groups
 
@@ -1356,7 +1368,7 @@ Default class used to construct menus created by this component, including conte
 ## Attr: Canvas.filterConditionTitle
 
 ### Description
-Header of the cover-sheet filter table's condition column.
+Header of the condition column in the cover sheet's "Filters applied" table (see [Canvas.filtersAppliedTitle](#attr-canvasfiltersappliedtitle)) of the workbook produced by [Canvas.exportDescendantData](#method-canvasexportdescendantdata).
 
 ### Groups
 
@@ -1783,7 +1795,7 @@ Note that this property only has an impact if [Canvas.showCustomScrollbars](#att
 ## Attr: Canvas.exportRowLimitMessage
 
 ### Description
-Shown when a client-executed export fetch exceeds the export row cap. The export is refused rather than silently truncated.
+Shown when a client-executed export fetch exceeds the export row cap ([MultiSheetExportSettings.maxExportRows](MultiSheetExportSettings.md#attr-multisheetexportsettingsmaxexportrows)) during [Canvas.exportDescendantData](#method-canvasexportdescendantdata). The export is refused rather than silently truncated.
 
 ### Groups
 
@@ -2151,7 +2163,7 @@ To force a fresh render after the external content has been torn down, either cl
 ## Attr: Canvas.noFiltersAppliedMessage
 
 ### Description
-Shown in the cover-sheet filter table when nothing filtered the exported data, so a blank table never reads as an omission.
+Shown in the cover sheet's "Filters applied" table (see [Canvas.filtersAppliedTitle](#attr-canvasfiltersappliedtitle)) when nothing filtered the exported data, so a blank table never reads as an omission. Part of the workbook produced by [Canvas.exportDescendantData](#method-canvasexportdescendantdata).
 
 ### Groups
 
@@ -2350,13 +2362,13 @@ Caution: you must either determine the current size of the canvas by maintaining
 
 Note that reasonable settings for [Canvas.minWidth](#attr-canvasminwidth) should be applied to all other flexible-sized members of a layout where a `canAdaptWidth` component appears, because when too little space is available, a `canAdaptWidth` component will absorb all available space until minimums for other components are hit (or the `canAdaptWidth` component reaches its maximum size). If more than one `canAdaptWidth` component is present, [Canvas.adaptiveWidthPriority](#attr-canvasadaptivewidthpriority) to give priority to a particular component when allocating space.
 
-All of the above behaviors are exactly the same for height, using [Canvas.canAdaptHeight](#attr-canvascanadaptheight) and [Canvas.adaptHeightBy](#method-canvasadaptheightby).
+All of the above behaviors are exactly the same for height, using [Canvas.canAdaptHeight](#attr-canvascanadaptheight) and [Canvas.adaptHeightBy](Canvas_2.md#method-canvasadaptheightby).
 
 ### See Also
 
 - [Canvas.canAdaptHeight](#attr-canvascanadaptheight)
 - [Canvas.adaptWidthBy](#method-canvasadaptwidthby)
-- [Canvas.adaptHeightBy](#method-canvasadaptheightby)
+- [Canvas.adaptHeightBy](Canvas_2.md#method-canvasadaptheightby)
 
 **Flags**: IRW
 
@@ -2851,6 +2863,18 @@ Setting this property to `true` will cause the registered TabIndexManager entry 
 **Flags**: IR
 
 ---
+## Attr: Canvas.keyFigureValueTitle
+
+### Description
+Header of the value column in the cover sheet's "Key figures" block of the workbook produced by [Canvas.exportDescendantData](#method-canvasexportdescendantdata) (see [Canvas.keyFiguresTitle](#attr-canvaskeyfigurestitle)).
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IR
+
+---
 ## Attr: Canvas.hoverWidth
 
 ### Description
@@ -3175,6 +3199,18 @@ If no cursor is explicitly specified for a component, the cursor will be derived
 - cues
 
 **Flags**: IRWA
+
+---
+## Attr: Canvas.noKeyFigureDataMessage
+
+### Description
+Shown in place of the value in the cover sheet's "Key figures" block (see [Canvas.keyFiguresTitle](#attr-canvaskeyfigurestitle)) for a KPI whose fetch found nothing, so an empty aggregate never reads as a blank or as a real 0. Appears in the workbook produced by [Canvas.exportDescendantData](#method-canvasexportdescendantdata).
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IR
 
 ---
 ## Attr: Canvas.snapHDirection
@@ -3536,7 +3572,7 @@ The names for segments are the same as those given for controlling resizable edg
 ## Attr: Canvas.selectedInTitle
 
 ### Description
-Cover-sheet filter table title for a published selection narrowing exported components. The variable `source` is the display title of the selecting component.
+Title of a row in the cover sheet's "Filters applied" table (see [Canvas.filtersAppliedTitle](#attr-canvasfiltersappliedtitle)) for a published selection narrowing exported components, in the workbook produced by [Canvas.exportDescendantData](#method-canvasexportdescendantdata). The variable `source` is the display title of the selecting component.
 
 ### Groups
 
@@ -3736,7 +3772,7 @@ See the [Mobile Development overview](../kb_topics/mobileDevelopment.md#kb-topic
 ## Attr: Canvas.filterAppliesToTitle
 
 ### Description
-Header of the cover-sheet filter table's column naming the sheets each filter narrows.
+Header of the column in the cover sheet's "Filters applied" table (see [Canvas.filtersAppliedTitle](#attr-canvasfiltersappliedtitle)) that names what each filter narrows: the exported sheets, and any KPIs ([Canvas.keyFiguresTitle](#attr-canvaskeyfigurestitle)) it filters, so a filtered KPI does not read as unfiltered. Part of the workbook produced by [Canvas.exportDescendantData](#method-canvasexportdescendantdata).
 
 ### Groups
 
@@ -4481,7 +4517,7 @@ Can be initialized, but any subsequent manipulation should be via [addChild()](C
 ## Attr: Canvas.filteredByPrefix
 
 ### Description
-Prefix of the line above an exported sheet's header listing the filters that narrow that sheet. The line survives a sheet being copied out of the workbook, and is the only filter statement in a single-component export (which has no cover sheet).
+Prefix of the line above an exported sheet's header listing the filters that narrow that sheet, in the workbook produced by [Canvas.exportDescendantData](#method-canvasexportdescendantdata). The line survives a sheet being copied out of the workbook, and is the only filter statement in a single-component export (which has no cover sheet).
 
 ### Groups
 
@@ -4893,6 +4929,18 @@ Setting this to false to revert to the legacy double-DIV structure is deprecated
 **Flags**: IRA
 
 ---
+## Attr: Canvas.keyFiguresTitle
+
+### Description
+Heading of the "Key figures" block on the cover sheet of the multi-sheet Excel workbook produced by [Canvas.exportDescendantData](#method-canvasexportdescendantdata). The block lists each KPI ([ScalarViewer](ScalarViewer.md#class-scalarviewer)) value: a single-value KPI gets no sheet of its own, so its headline figure is carried on the cover instead.
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IR
+
+---
 ## Attr: Canvas.name
 
 ### Description
@@ -4964,7 +5012,7 @@ Note that if developers wish to have hovers expand horizontally to fit their tex
 ## Attr: Canvas.filterOnTitle
 
 ### Description
-Cover-sheet filter table title for a component's own viewer-entered criteria (for example a grid's filter row). The variable `title` is the component's exported sheet title.
+Title of a row in the cover sheet's "Filters applied" table (see [Canvas.filtersAppliedTitle](#attr-canvasfiltersappliedtitle)) for a component's own viewer-entered criteria (for example a grid's filter row), in the workbook produced by [Canvas.exportDescendantData](#method-canvasexportdescendantdata). The variable `title` is the component's exported sheet title.
 
 ### Groups
 
@@ -5156,7 +5204,7 @@ The [Canvas.dragMaskType](#attr-canvasdragmasktype) property controls what kind 
 ## Attr: Canvas.selectionSeeCoverMessage
 
 ### Description
-Per-sheet "Filtered by:" wording for a published selection whose identities are listed in full on the cover sheet - the sheet carries this short pointer instead of repeating the list. Variables: `dataSourceTitle` (the selected DataSource's title) and `count` (how many rows are selected).
+Per-sheet "Filtered by:" wording (see [Canvas.filteredByPrefix](#attr-canvasfilteredbyprefix)) for a published selection whose identities are listed in full on the cover sheet - the sheet carries this short pointer instead of repeating the list. Appears in the workbook produced by [Canvas.exportDescendantData](#method-canvasexportdescendantdata). Variables: `dataSourceTitle` (the selected DataSource's title) and `count` (how many rows are selected).
 
 ### Groups
 
@@ -9934,116 +9982,5 @@ Note that DataBoundComponents automatically contribute to the ruleContext as des
 
 - [DynamicProperty.dataPath](DynamicProperty.md#attr-dynamicpropertydatapath)
 - [Criterion.fieldName](Criterion.md#attr-criterionfieldname)
-
----
-## Method: Canvas.getPointerApex
-
-### Description
-Returns the page coordinates `[left, top]` of the tip of the pointer, or null if there is no pointer.
-
-### Returns
-
-`[Array of int](#type-array-of-int)` — the pointer's tip
-
----
-## Method: Canvas.setDataPath
-
-### Description
-Setter for the [Canvas.dataPath](#attr-canvasdatapath) attribute. This method may be called directly at runtime to set the dataPath on a component, and will also be re-run automatically whenever a canvas' parent changes due to a call to addChild(). This method handles automatically binding the component to the appropriate valuesManager if necessary.
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| dataPath | [DataPath](../reference_2.md#type-datapath) | false | — | new dataPath |
-
----
-## Method: Canvas.getSnapEdge
-
-### Description
-Return the snapEdge value of this object
-
-### Returns
-
-`[String](#type-string)` — snapEdge
-
-### Groups
-
-- snapPositioning
-
----
-## Method: Canvas.setHtmlPosition
-
-### Description
-Setter for the [Canvas.htmlPosition](#attr-canvashtmlposition).
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| element | [DrawPosition](../reference_2.md#type-drawposition) | false | — | New htmlPosition for this canvas |
-
-### Groups
-
-- htmlElement
-
----
-## Method: Canvas.print
-
-### Description
-Generate and show a [PrintWindow](PrintWindow.md#class-printwindow) containing a [PrintCanvas](PrintCanvas.md#class-printcanvas) showing a printable view of this component.
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| printProperties | [PrintProperties](#type-printproperties) | true | — | PrintProperties object for customizing the print HTML output |
-| printWindowProperties | [PrintWindow Properties](#type-printwindow-properties) | true | — | Properties to apply to the generated print window. |
-| callback | [Callback](../reference.md#type-callback) | true | — | callback to fire when the print preview canvas has been populated with the printable HTML. This callback takes 2 parameters: `printPreview` - a pointer to the generated print canvas shown in the body of the print window. `printWindow` - a pointer to the generated print window and |
-
-### Groups
-
-- printing
-
-### See Also
-
-- [Canvas.showPrintPreview](Canvas.md#classmethod-canvasshowprintpreview)
-
----
-## Method: Canvas.intersects
-
-### Description
-Returns true if the rectangles of this widget and the specified widget overlap.
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| other | [Canvas](#type-canvas) | false | — | other canvas to test for intersection |
-
-### Returns
-
-`[Boolean](#type-boolean)` — true if this canvas intersects other; false otherwise
-
-### Groups
-
-- positioning
-
----
-## Method: Canvas.adaptHeightBy
-
-### Description
-See [Canvas.canAdaptWidth](#attr-canvascanadaptwidth).
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| pixelDifference | [Integer](../reference_2.md#type-integer) | false | — | surplus (if positive) or overflow (if negative) |
-| unadaptedHeight | [Integer](../reference_2.md#type-integer) | false | — | height of member currently assumed by parent layout |
-
-### Returns
-
-`[Integer](../reference_2.md#type-integer)` — sizeDelta
 
 ---

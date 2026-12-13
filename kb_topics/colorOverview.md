@@ -38,7 +38,7 @@ All manipulation methods operate in oklch for perceptual uniformity and return n
 #### Inspection
 
 *   [Colors.isDark](../classes/Colors.md#classmethod-colorsisdark) - perceptual light-vs-dark test (oklch L < 0.6)
-*   [Colors.contrast](../classes/Colors.md#classmethod-colorscontrast) - approximate perceptual contrast ratio between two colors
+*   [Colors.contrast](../classes/Colors.md#classmethod-colorscontrast) - WCAG contrast ratio between two colors
 *   [Colors.distance](../classes/Colors.md#classmethod-colorsdistance) - perceptual color difference in oklab space
 *   [Colors.equals](../classes/Colors.md#classmethod-colorsequals) - same-color comparison across formats
 
@@ -75,12 +75,14 @@ Higher-level methods for generating color themes from one or a few seed colors. 
 *   [Colors.palette](../classes/Colors.md#classmethod-colorspalette) - generate a tonal ramp (dark-to-light series) from a seed color, with professional chroma curves, hue shift, and automatic gamut mapping
 *   [Colors.scheme](../classes/Colors.md#classmethod-colorsscheme) - generate harmonious seed colors from one primary (e.g. split-complementary, triadic), with chroma subordination for visual hierarchy
 *   [Colors.autoContrast](../classes/Colors.md#classmethod-colorsautocontrast) - find a WCAG-compliant text color for any background, with optional hue tinting for a polished look
+*   [Colors.ensureContrast](../classes/Colors.md#classmethod-colorsensurecontrast) - adjust a specific color, keeping its hue, until it is readable against another color
 
 Typical workflow: `scheme()` picks harmonious seed colors, then `palette()` generates a tonal ramp for each seed.
 
 ### Related
 
 - [Colors.autoContrast](../classes/Colors.md#classmethod-colorsautocontrast)
+- [Colors.ensureContrast](../classes/Colors.md#classmethod-colorsensurecontrast)
 - [Colors.palette](../classes/Colors.md#classmethod-colorspalette)
 - [Colors.scheme](../classes/Colors.md#classmethod-colorsscheme)
 - [Colors.resolveCSS](../classes/Colors.md#classmethod-colorsresolvecss)

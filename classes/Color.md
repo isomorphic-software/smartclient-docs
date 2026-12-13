@@ -305,7 +305,7 @@ Returns a new Color with the specified oklch deltas applied. Supports both frien
 ## Method: Color.contrast
 
 ### Description
-Returns the approximate perceptual contrast ratio between this color and another (oklch-based).
+Returns the WCAG contrast ratio between this color and another.
 
 ### Parameters
 
@@ -315,7 +315,7 @@ Returns the approximate perceptual contrast ratio between this color and another
 
 ### Returns
 
-`[Double](../reference.md#type-double)` — approximate contrast ratio (>= 1.0), or null if other is invalid
+`[Double](../reference.md#type-double)` — contrast ratio (1 to 21), or null if other is invalid
 
 ### See Also
 
@@ -390,5 +390,22 @@ Returns a new Color darkened by the given amount (oklch L decreased).
 ### See Also
 
 - [Colors.darken](Colors.md#classmethod-colorsdarken)
+
+---
+## Method: Color.ensureContrast
+
+### Description
+Returns a version of this color, with the same hue, that meets a target contrast ratio against another color. See [Colors.ensureContrast](Colors.md#classmethod-colorsensurecontrast).
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| background | [String](#type-string)|[Color](#type-color) | false | — | the color to contrast with |
+| target | [Double](../reference.md#type-double) | true | — | minimum contrast ratio, default 4.5 |
+
+### Returns
+
+`[Color](#type-color)` — the adjusted color, or this color if it already meets the target
 
 ---

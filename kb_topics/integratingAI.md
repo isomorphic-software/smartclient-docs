@@ -17,6 +17,8 @@ AI technology is woven into the SmartClient Framework, not only at a base level,
 #### The `AIEngine` class
 Communication with AI services is performed by instances of the [AIEngine](../classes/AIEngine.md#class-aiengine) class. Several engines are built-in and don't require registration. Call [AI.getSupportedEngineIds](../classes/AI.md#classmethod-aigetsupportedengineids) to retrieve the current list of built-in engine IDs at runtime, or [AI.getSupportedEngineData](../classes/AI.md#classmethod-aigetsupportedenginedata) for full engine configuration including each engine's `apiKeyProperty`.
 
+OpenAI Pro engines use the Responses API (`/v1/responses`). Other built-in OpenAI chat engines use Chat Completions (`/v1/chat/completions`). Configure `OpenAI.api.key` with access to the selected model and endpoint.
+
 Each provider requires a developer API key - not the login credentials or OAuth token associated with a paid consumer account such as ChatGPT Plus or Claude Pro. Consult your provider's developer documentation to obtain a separate API key, then set it in your [server configuration file](server_properties.md#kb-topic-serverproperties-file) using the property name given by the `apiKeyProperty` field returned by [AI.getSupportedEngineData](../classes/AI.md#classmethod-aigetsupportedenginedata).
 
 Note that some built-in engines do not support vision requests. Call [AIEngine.canSupportVisionRequests](../classes/AIEngine.md#method-aienginecansupportvisionrequests) on a retrieved engine instance to check.

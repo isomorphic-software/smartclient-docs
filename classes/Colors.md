@@ -423,6 +423,42 @@ Complementary pairs produce maximum hue contrast and are commonly used for accen
 - [Colors.adjust](#classmethod-colorsadjust)
 
 ---
+## ClassMethod: Colors.ensureContrast
+
+### Description
+Returns a version of the passed color that meets a target [contrast](#classmethod-colorscontrast) ratio against another color. Hue is kept and lightness changes only as far as necessary, with saturation reduced where the new lightness can't be displayed at full strength. A color that already meets the target is returned unchanged.
+
+The color to adjust can be the text or the background, so a readable set of colors can be built in steps: first make the background suit its main text, then make any accent-colored text suit that background.
+
+```
+     // a red background that is readable behind white text
+     var paper = isc.Colors.ensureContrast("#e34e42", "#ffffff");
+
+     // an amber link that is readable on that background
+     var link = isc.Colors.ensureContrast("#f39c12", paper);
+ 
+```
+A color lighter than `background` is made lighter still, and a darker one darker. If that can't meet the target, the opposite direction is used. If neither direction can meet it, the result is white or black, whichever has the higher contrast.
+
+To choose white or black text automatically, use [Colors.autoContrast](#classmethod-colorsautocontrast). To choose from a list of colors, use [Colors.mostReadable](#classmethod-colorsmostreadable).
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| color | [String](#type-string)|[Color](#type-color) | false | — | the color to adjust |
+| background | [String](#type-string)|[Color](#type-color) | false | — | the color to contrast with, which is not changed |
+| target | [Double](../reference.md#type-double) | true | — | minimum contrast ratio. Default is 4.5, for WCAG AA. Use 7 for WCAG AAA |
+
+### Returns
+
+`[Color](#type-color)` — a Color meeting the target, or the best available. If either color is invalid, `color` is returned as a Color, unchanged
+
+### Groups
+
+- colorOverview
+
+---
 ## ClassMethod: Colors.flatten
 
 ### Description
@@ -653,21 +689,20 @@ Always returns a [Color](../reference_2.md#object-color) object. If the input ca
 ## ClassMethod: Colors.autoContrast
 
 ### Description
-Returns a text color that meets a target contrast ratio against the given background. Useful for ensuring readability - given any background color, this method finds a foreground color that passes WCAG accessibility guidelines.
+Returns a text color that meets a target contrast ratio against the given background. Useful for ensuring readability - given any background color, this method finds a foreground color that passes WCAG accessibility guidelines. To keep the hue of a specific color rather than using white or black, see [Colors.ensureContrast](#classmethod-colorsensurecontrast).
 
 By default, tries white first (preferred for dark backgrounds) and falls back to black. When `tint` is true, the result is lightly tinted toward the background's hue for a more polished look, while still meeting the contrast target.
 
 ```
      // What text color is readable on this background?
-     var textColor = isc.Colors.autoContrast("#3B82F6");
-     // "#ffffff" (white has sufficient contrast against medium blue)
+     var textColor = isc.Colors.autoContrast("#1D4ED8");
+     // "#ffffff" (white has sufficient contrast against dark blue)
 
      var textColor2 = isc.Colors.autoContrast("#B0D4FF");
-     // "#1a1a1a" or similar dark color (white lacks contrast on light blue)
+     // "#000000" (white lacks contrast on light blue)
 
-     // Tinted: text picks up a hint of the background hue
-     var tinted = isc.Colors.autoContrast("#3B82F6", { tint: true });
-     // a very light blue-white instead of pure white
+     // Tinted: text can pick up a hint of the background hue
+     var tinted = isc.Colors.autoContrast("#1D4ED8", { tint: true });
  
 ```
 
@@ -968,9 +1003,9 @@ Returns four colors with hues spaced 90 degrees apart (square scheme). The first
 ## ClassMethod: Colors.contrast
 
 ### Description
-Returns the approximate perceptual contrast ratio between two colors, based on oklch lightness. The result is a positive number where 1.0 means no contrast and higher values indicate greater contrast. A ratio of at least 4.5 is recommended for normal text readability (WCAG AA), and 7.0 for enhanced readability (WCAG AAA).
+Returns the WCAG contrast ratio between two colors, from 1 (no contrast) to 21 (black on white). WCAG AA requires a ratio of at least 4.5 for normal text, and AAA requires 7.
 
-This method uses a simplified lightness-based approximation rather than the full WCAG relative-luminance formula, but oklch lightness correlates well with perceived contrast. Returns null if either color is invalid.
+Transparency is ignored - use [Colors.flatten](#classmethod-colorsflatten) first to measure a semi-transparent color. To find a color that meets a given ratio, see [Colors.autoContrast](#classmethod-colorsautocontrast) and [Colors.ensureContrast](#classmethod-colorsensurecontrast).
 
 ### Parameters
 
@@ -981,7 +1016,7 @@ This method uses a simplified lightness-based approximation rather than the full
 
 ### Returns
 
-`[Double](../reference.md#type-double)` — approximate contrast ratio (>= 1.0), or null
+`[Double](../reference.md#type-double)` — contrast ratio (1 to 21), or null if either color is invalid
 
 ---
 ## ClassMethod: Colors.colorScale

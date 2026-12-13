@@ -10,6 +10,18 @@
 Utility methods for dealing with XML elements, XML Schema, WSDL files, XSLT, and other XML-related functionality.
 
 ---
+## ClassAttr: XMLTools.xsltPolyfillURL
+
+### Description
+Location of the XSLT polyfill that [XMLTools.loadXSLTProcessor](#classmethod-xmltoolsloadxsltprocessor) loads in browsers without native XSLT support, relative to the isomorphic client directory. Set to null to disable automatic loading of the polyfill.
+
+### Groups
+
+- xmlTransform
+
+**Flags**: IRWA
+
+---
 ## ClassMethod: XMLTools.selectNodes
 
 ### Description
@@ -169,6 +181,8 @@ NOTE: unless you are building an application that dynamically loads XML Schema w
 *   use the [loadXMLSchemaTag](../kb_topics/loadXMLSchemaTag.md#kb-topic-isomorphicloadxmlschema) tag to eliminate the need for an asynchronous download of an XML Schema file as part of application startup, **OR**
 *   use the "WSDL" tab in the Developer Console to obtain the XML Schema definition as a JavaScript file that can be loaded via a normal HTML `<SCRIPT SRC=>` tag and/or combined with other JavaScript files.
 
+Neither of those approaches requires XSLT in the browser, which loadXMLSchema() does: in browsers without native XSLT support (Chrome 158 and later) a polyfill is loaded automatically, see [XMLTools.loadXSLTProcessor](#classmethod-xmltoolsloadxsltprocessor).
+
 NOTE: required fields: the XML Schema concept of "required" for an attribute or subelement, expressed via use="required" (for an attribute) or minOccurs > 0 (for a subelement), is that the attribute or element must be present in the XML document _but can have any value_, including being empty or null. The SmartClient notion of required means non-null. You can express the SmartClient notion of required in XML Schema with the combination of minOccurs>0 and a minLength or length "restriction", and SmartClient will recognize the field as SmartClient-required, with all of the behaviors that implies (eg, specially styled form titles, automatic validation, etc).
 
 ### Parameters
@@ -286,7 +300,7 @@ NOTE: unless you are building an application that dynamically contacts WSDL web 
 
 Platform notes:
 
-*   loadWSDL() is not supported in Safari 2.0 (but is supported in Safari 3.0.3 and greater) However, you can use either approach mentioned above (loadWSDLTag or JavaScript file) with Safari pre 3.0.3.
+*   processing the WSDL in the browser uses XSLT. In browsers without native XSLT support (Chrome 158 and later) a polyfill is loaded automatically, see [XMLTools.loadXSLTProcessor](#classmethod-xmltoolsloadxsltprocessor). Neither approach mentioned above requires XSLT in the browser.
 *   if you are using a non-Java server, in order to obtain a JavaScript file representing a web service, you must run the Developer Console in the Java-based SmartClient SDK
 
 ### Parameters
@@ -342,19 +356,37 @@ All atomic property values will be of String type. Use [DataSource.recordsFromXM
 ## ClassMethod: XMLTools.serializeToString
 
 ### Description
-Takes an XMLDocument and returns it as a String.
-
-This method is not supported on the Safari web browser versions prior to 3.0.3.
+Takes an XMLDocument and returns it as a String. The output is the document as it stands, with no whitespace added or removed.
 
 ### Parameters
 
 | Name | Type | Optional | Default | Description |
 |------|------|----------|---------|-------------|
-| inputDocument | [XMLDocument](../reference.md#type-xmldocument) | false | — | XML document to apply the transform to |
+| inputDocument | [XMLDocument](../reference.md#type-xmldocument) | false | — | XML document to serialize |
 
 ### Returns
 
 `[String](#type-string)` — XML document as a String
+
+### Groups
+
+- xmlTransform
+
+---
+## ClassMethod: XMLTools.loadXSLTProcessor
+
+### Description
+Ensures that an `XSLTProcessor` implementation is available before XSLT is applied, loading a polyfill if the browser has no native support.
+
+Native XSLT has been removed from Chrome 158 and later, and other browsers have announced the same. SmartClient's own uses of XSLT, [XMLTools.loadXMLSchema](#classmethod-xmltoolsloadxmlschema) and [XMLTools.loadWSDL](#classmethod-xmltoolsloadwsdl), call this method automatically, so they continue to work in such browsers without application changes. Application code that calls [XMLTools.transformNodes](#classmethod-xmltoolstransformnodes) directly should call this method first and perform the transform in the callback.
+
+The polyfill is loaded from [XMLTools.xsltPolyfillURL](#classattr-xmltoolsxsltpolyfillurl), only in browsers that need it and only when a transform is first requested, so there is no cost for other browsers or for pages that never transform XML. It is a WebAssembly build of libxslt, the engine behind browsers' native XSLT, so the result of a transform is unchanged.
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| callback | [Callback](../reference.md#type-callback) | false | — | called as `callback(available)` once a processor can be used; `available` is false if the browser has no native support and the polyfill could not be loaded |
 
 ### Groups
 
@@ -366,7 +398,7 @@ This method is not supported on the Safari web browser versions prior to 3.0.3.
 ### Description
 Apply an XSLT Stylesheet to an XML Document.
 
-This method cannot currently be supported on the Safari web browser versions prior to 3.0.3.
+This requires an `XSLTProcessor`. Browsers that have removed native XSLT (Chrome 158 and later) have none until the polyfill has been loaded by [XMLTools.loadXSLTProcessor](#classmethod-xmltoolsloadxsltprocessor), so call that method first and transform in its callback. If no processor is available this method logs a warning and returns null.
 
 ### Parameters
 

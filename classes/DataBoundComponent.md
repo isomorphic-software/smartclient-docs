@@ -207,7 +207,7 @@ When unset, the export re-fetches from the DataSource, so the sheet reflects sto
 ### Description
 Specifies a list of icons that can be used in [hilites](#method-databoundcomponentedithilites).
 
-`hiliteIcons` should be specified as an Array of [SCImgURL](../reference.md#type-scimgurl). When present, the hilite editing interface shown when [DataBoundComponent.editHilites](#method-databoundcomponentedithilites) is called will offer the user a drop down for picking one of these icons when defining either a simple or advanced hilite rule.
+`hiliteIcons` should be specified as an Array of [SCImgURL](../reference_2.md#type-scimgurl). When present, the hilite editing interface shown when [DataBoundComponent.editHilites](#method-databoundcomponentedithilites) is called will offer the user a drop down for picking one of these icons when defining either a simple or advanced hilite rule.
 
 If the user picks an icon, the created hiliting rule will have [Hilite.icon](Hilite.md#attr-hiliteicon) set to the chosen icon. [DataBoundComponent.hiliteIconPosition](#attr-databoundcomponenthiliteiconposition) controls where the icon will appear for that field -- the default is that it appears in front of the normal cell content. This can also be overridden at the field level.
 
@@ -2727,7 +2727,7 @@ The default implementation decides by whether the folder has descendants and whe
 *   a folder with no descendants is transferred, whether drag-copied or drag-moved;
 *   when drag-copying, a folder with descendants is transferred as just that one record, leaving its descendants in the tree;
 *   when drag-moving from a [multi-link tree](Tree.md#method-treeismultilinktree), a folder with descendants is transferred: the move removes only the link that places the folder where it was dragged from, so the folder keeps its descendants;
-*   when drag-moving from any other tree, a folder with descendants is refused: its descendants cannot come with it, and the tree would remove them with the folder (a tree that is not databound) or keep them without their folder (a databound tree).
+*   when drag-moving from any other tree, a folder with descendants is refused: its descendants cannot come with it, and the tree would remove them with the folder (a tree that is not databound) or keep them as orphans without their folder (a databound tree).
 
 A folder whose children have not been loaded is assumed to have descendants. A tree that loads on demand assumes a node is a folder unless its record says otherwise (see [ResultTree.defaultIsFolder](ResultTree.md#attr-resulttreedefaultisfolder)). This means that, if the source Tree does not correctly set the [isFolderProperty](Tree.md#attr-treeisfolderproperty), a leaf that has not been opened is also treated as a folder.
 

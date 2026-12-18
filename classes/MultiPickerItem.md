@@ -20,6 +20,18 @@ To configure a MultiPickerItem, provide either an optionDataSource or a valueMap
 The item's picker-component can be customized via settings such as [sortField](#attr-multipickeritemsortfield), or by configuring [auto-children](../reference.md#type-autochild) like the [search-form](#attr-multipickeritemfilterform), the [main pickList-grid](#attr-multipickeritempicklist) or the separate list of [selected values](#attr-multipickeritemselectionlist). You can use [MultiPickerItem.optionFilterContext](#attr-multipickeritemoptionfiltercontext) to apply custom `requestProperties` to fetches from the main `pickList` grid.
 
 ---
+## Attr: MultiPickerItem.useSelectedValuesPrefix
+
+### Description
+Prefix to apply when the user is selecting values from an otherwise unselected set of options
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IRW
+
+---
 ## Attr: MultiPickerItem.canSelectFolders
 
 ### Description
@@ -181,7 +193,7 @@ This will be shown inside the field via [TextItem.showHintInField](TextItem.md#a
 ## Attr: MultiPickerItem.expandIconSrc
 
 ### Description
-[SCImgURL](../reference.md#type-scimgurl) for the [MultiPickerItem.expansionIcon](#attr-multipickeritemexpansionicon) while not in expanded mode
+[SCImgURL](../reference_2.md#type-scimgurl) for the [MultiPickerItem.expansionIcon](#attr-multipickeritemexpansionicon) while not in expanded mode
 
 **Flags**: IR
 
@@ -342,6 +354,18 @@ Will never be shown if [MultiPickerItem.showSelectionList](#attr-multipickeritem
 **Flags**: IR
 
 ---
+## Attr: MultiPickerItem.unselectedSelectionListTitle
+
+### Description
+Title for the [MultiPickerItem.selectionList](#attr-multipickeritemselectionlist) when it lists the values the user has excluded, rather than the ones selected
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IR
+
+---
 ## Attr: MultiPickerItem.pickListFetchDelay
 
 ### Description
@@ -433,7 +457,7 @@ This only applies to selectionStyle "pickList".
 ## Attr: MultiPickerItem.collapseIconSrc
 
 ### Description
-[SCImgURL](../reference.md#type-scimgurl) for the [MultiPickerItem.expansionIcon](#attr-multipickeritemexpansionicon) while in expanded mode
+[SCImgURL](../reference_2.md#type-scimgurl) for the [MultiPickerItem.expansionIcon](#attr-multipickeritemexpansionicon) while in expanded mode
 
 **Flags**: IR
 
@@ -476,6 +500,18 @@ If this item has a specified `optionDataSource`, and this property is not null, 
 This attribute is a direct shortcut for setting fetch-request properties via `item.pickerProperties.dataProperties.requestProperties`.
 
 **Flags**: IR
+
+---
+## Attr: MultiPickerItem.useUnselectedValuesPrefix
+
+### Description
+Prefix to apply when the user is deselecting values from an otherwise selected set of options
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IRW
 
 ---
 ## Attr: MultiPickerItem.filterIconHeight

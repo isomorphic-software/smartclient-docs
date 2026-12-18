@@ -94,6 +94,30 @@ The warning message displayed in a dialog when a user tries to configure a list 
 **Flags**: IRW
 
 ---
+## Attr: RichTextEditor.linkPrompt
+
+### Description
+The prompt for the built-in [hyperlink](../reference_2.md#type-controlname) control.
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IRW
+
+---
+## Attr: RichTextEditor.linkUrlTitle
+
+### Description
+The prompt displayed when editing a hyperlink.
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IRW
+
+---
 ## Attr: RichTextEditor.colorControls
 
 ### Description

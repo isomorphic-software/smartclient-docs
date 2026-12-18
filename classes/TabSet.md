@@ -447,6 +447,32 @@ This property defines the number tab buttons that should be shown before automat
 **Flags**: IR
 
 ---
+## Attr: TabSet.backButtonTitle
+
+### Description
+Accessible name announced for the tab-bar button that scrolls the tabs back.
+
+### Groups
+
+- i18nMessages
+- tabBarControls
+
+**Flags**: IR
+
+---
+## Attr: TabSet.forwardButtonTitle
+
+### Description
+Accessible name announced for the tab-bar button that scrolls the tabs forward.
+
+### Groups
+
+- i18nMessages
+- tabBarControls
+
+**Flags**: IR
+
+---
 ## Attr: TabSet.scrollerVSrc
 
 ### Description
@@ -816,6 +842,19 @@ Set to `null` to disable appending this suffix.
 If this tabSet will [show edges](#attr-tabsetshowpanecontaineredges) for the paneContainer, and [TabSet.symmetricEdges](#attr-tabsetsymmetricedges) is set to false, the `leftEdgeSizes`, `rightEdgeSizes`, `topEdgeSizes` and `bottomEdgeSizes` properties allow the sizes of edges for the paneContainer to be customized depending on the [TabSet.tabBarPosition](#attr-tabsettabbarposition).
 
 The attribute should be specified an [edgeSizes map](../reference.md#type-edgesizes), specifying the desired edge sizes where for the appropriate [TabSet.tabBarPosition](#attr-tabsettabbarposition).
+
+**Flags**: IR
+
+---
+## Attr: TabSet.tabPickerTitle
+
+### Description
+Accessible name announced for the [TabSet.tabPicker](#attr-tabsettabpicker).
+
+### Groups
+
+- i18nMessages
+- tabBarControls
 
 **Flags**: IR
 
@@ -1251,7 +1290,7 @@ Changes the icon for a tab
 | Name | Type | Optional | Default | Description |
 |------|------|----------|---------|-------------|
 | tab | [Tab](#type-tab)|[number](#type-number)|[GlobalId](../reference_2.md#type-globalid)|[TabName](../reference.md#type-tabname) | false | — | tab to update |
-| icon | [SCImgURL](../reference.md#type-scimgurl) | false | — | new icon |
+| icon | [SCImgURL](../reference_2.md#type-scimgurl) | false | — | new icon |
 
 **Flags**: A
 

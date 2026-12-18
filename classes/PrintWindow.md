@@ -33,6 +33,10 @@ Title for the print button
 ### Description
 Title for the print window
 
+### Groups
+
+- i18nMessages
+
 **Flags**: IRW
 
 ---

@@ -317,7 +317,7 @@ Determines whether to show the opacity slider. This allows the user to select co
 ## Attr: ColorPicker.htmlFieldTitle
 
 ### Description
-The title for the hex color field in the complex chooser.
+The short label beside the field in the complex chooser where the color is entered as a hex code, such as `#FF8800`.
 
 ### Groups
 

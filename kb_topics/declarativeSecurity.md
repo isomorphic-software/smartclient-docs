@@ -65,5 +65,6 @@ The example linked below shows how to use the client-side declarative security s
 ### See Also
 
 - [standaloneDataSourceUsage](standaloneDataSourceUsage.md#kb-topic-standalone-datasource-usage)
+- [mcpServerSecurity](mcpServerSecurity.md#kb-topic-securing-an-mcp-server-endpoint)
 
 ---

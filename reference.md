@@ -704,6 +704,7 @@ This is the central API reference for the SmartClient framework.
 - [longEvents](#kb-topic-longevents)
 - [Manual JPA & Hibernate Integration](kb_topics/manualJpaHibernate.md)
 - [Maven Support](kb_topics/mavenSupport.md)
+- [Securing an MCP Server Endpoint](kb_topics/mcpServerSecurity.md)
 - [Memory Leaks](kb_topics/memoryLeaks.md)
 - [Real-Time Messaging](kb_topics/messaging.md)
 - [Metadata Import](kb_topics/metadataImport.md)

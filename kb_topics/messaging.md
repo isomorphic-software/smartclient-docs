@@ -171,6 +171,14 @@ The following properties that control Messaging can also be set via server.prope
  # connections that have been open too long, as will the browser itself.
         messaging.connectionTTL: 120000
 
+ # WebSocket-specific connection TTL (ms).  Defaults to -1 (no timeout) because
+ # WebSocket connections are designed to be long-lived and do not suffer the
+ # proxy-buffering issues that make periodic reconnection necessary for Comet.
+ # Set to a positive value if your network infrastructure (load balancers,
+ # firewalls, etc.) drops long-lived WebSocket connections.  When set, the client
+ # enforces the TTL via a timer and re-establishes the connection automatically.
+        messaging.websocket.connectionTTL: -1
+
  # total response size to pad out to in order to defeat bufferring by intervening proxies
  # (in bytes).  Set higher if you see data leaving the server, but it never arrives at the
  # client machine.  With older legacy proxies, values as high as 256k may be required.

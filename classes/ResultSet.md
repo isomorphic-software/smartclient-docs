@@ -375,7 +375,8 @@ See [ResultSet.applyFilter](#method-resultsetapplyfilter) for default filtering 
 
 **NOTE:** even with useClientFiltering false, client-side filtering will be used during cache sync to determine if an updated or added row matches the current criteria. To avoid relying on client-side filtering in this case, either:  
 \- avoid returning update data when the updated row doesn't match the current filter  
-\- set dropCacheOnUpdate
+\- set dropCacheOnUpdate  
+Criteria for ${isc.DocUtils.linkForRef('attr:DataSourceField.filterOn','filterOn: \\'serverOnly\\'')} fields are only applied during cache sync when a save changes the record's value for that field - see [DataSourceField.filterOn](DataSourceField.md#attr-datasourcefieldfilteron).
 
 **Flags**: IRWA
 

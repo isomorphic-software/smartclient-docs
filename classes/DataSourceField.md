@@ -2227,7 +2227,9 @@ NOTE: If you use this property, you are responsible for ensuring that the replac
 ### Description
 This property limits where criteria for this field can be applied. By default, criteria can be applied either at the server, or at the [client](ResultSet.md#attr-resultsetuseclientfiltering) where possible, to avoid server round-trips.
 
-When this property is set to `serverOnly`, any change to criteria for this field causes cache-invalidation and a trip to the server.
+When this property is set to `serverOnly`, any change to criteria for this field causes cache-invalidation and a trip to the server. While criteria for this field are unchanged, they are not re-applied on the client: narrowing criteria for other fields filters the cached rows on those fields only.
+
+The same applies during [cache sync](../kb_topics/cacheSynchronization.md#kb-topic-automatic-cache-synchronization): a record returned by a save keeps the server's result for this field's criteria as long as the save leaves the record's value for this field unchanged. If the value changed, or the record is not already in the cache, there is no server result to rely on, so the criteria are applied on the client as usual - set [ResultSet.neverDropUpdatedRows](ResultSet.md#attr-resultsetneverdropupdatedrows) if client evaluation can't be relied on for such records.
 
 ### Groups
 

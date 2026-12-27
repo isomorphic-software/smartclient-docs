@@ -232,6 +232,23 @@ Note that if [useGroupRect](#attr-drawgroupusegrouprect) is true, this notificat
 - [Canvas.getOffsetY](Canvas_1.md#method-canvasgetoffsety)
 
 ---
+## Method: DrawGroup.setDrawOffset
+
+### Description
+Shifts where the items of this group are drawn by (dx, dy), without changing the items' own coordinates. Only the drawing moves: the items' properties, bounding boxes and event hit testing stay where they were. This makes it suitable for transient previews - most notably a group the user is dragging, which is then given its final coordinates (or re-created at them) on drop. Pass 0, 0 to remove the offset.
+
+Offsets of nested groups add up, and an offset is retained across redraws.
+
+In "svg" [drawingType](DrawPane.md#attr-drawpanedrawingtype) the cost of a call does not depend on the number of items in the group, and in "bitmap" it is that of one redraw of the pane. In "vml" the items are moved individually, so their coordinates include the offset until it is removed, and items added to the group later do not receive it.
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| dx | [Coordinate](../reference.md#type-coordinate) | false | — | horizontal offset in drawing coordinates |
+| dy | [Coordinate](../reference.md#type-coordinate) | false | — | vertical offset in drawing coordinates |
+
+---
 ## Method: DrawGroup.setHeight
 
 ### Description

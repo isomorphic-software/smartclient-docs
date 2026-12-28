@@ -4,6 +4,34 @@
 
 ---
 
+## Method: ListGrid.cellErrorIconOver
+
+### Description
+Optional stringMethod to fire when the mouse moves over the error icon of a cell with validation errors.
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| record | [ListGridRecord](#type-listgridrecord) | false | — | cell record as returned by getCellRecord() |
+| rowNum | [number](#type-number) | false | — | row number for the cell |
+| colNum | [number](#type-number) | false | — | column number of the cell |
+
+### Returns
+
+`[boolean](../reference.md#type-boolean)` — false to suppress the default behavior (show a standard error message hover)
+
+### Groups
+
+- events
+
+### See Also
+
+- [ListGrid.showErrorIcons](ListGrid_1.md#attr-listgridshowerroricons)
+
+**Flags**: A
+
+---
 ## Method: ListGrid.getDefaultFormattedFieldValue
 
 ### Description
@@ -476,7 +504,7 @@ When binding to a new DataSource, if the component has any existing "fields" or 
 
 | Name | Type | Optional | Default | Description |
 |------|------|----------|---------|-------------|
-| dataSource | [GlobalId](../reference.md#type-globalid)|[DataSource](#type-datasource) | false | — | DataSource to bind to |
+| dataSource | [GlobalId](../reference_2.md#type-globalid)|[DataSource](#type-datasource) | false | — | DataSource to bind to |
 | fields | [Array of DataSourceField](#type-array-of-datasourcefield) | true | — | optional array of fields to use |
 
 ---
@@ -4709,9 +4737,11 @@ Notification method executed whenever the groupState of this grid changes. Group
 ### Description
 Unlike [invalidateCache](#method-listgridinvalidatecache) this will perform an asynchronous (background) refresh of this component's data and then call the provided callback method on completion. A grid needs to have a [DataSource](DataSource.md#class-datasource) associated with it to use this method.
 
-If `refreshData()` is called while the grid is waiting for a response from [ListGrid.fetchData](#method-listgridfetchdata) the `refreshData()` call will be aborted. This is because the fetch has higher priority.
+`refreshData()` works whether or not the grid has been drawn, so a grid that is not yet visible (for example, in a Tab that has never been selected) can be kept current. If the grid has never fetched, `refreshData()` performs the grid's first fetch, using the same criteria and request properties as [ListGrid.autoFetchData](ListGrid_1.md#attr-listgridautofetchdata) would.
 
-If [ListGrid.fetchData](#method-listgridfetchdata) is called while the grid is waiting for a response from `refreshData()` and the `fetchData()` call has altered the criteria or sort specifiers, the `refreshData()` call will be aborted.
+If `refreshData()` is called while the grid is waiting for a response from [ListGrid.fetchData](#method-listgridfetchdata), no additional request is sent, since the pending fetch already delivers current data; the callback fires once that fetch completes.
+
+If [ListGrid.fetchData](#method-listgridfetchdata) is called while the grid is waiting for a response from `refreshData()`, and the `fetchData()` call has altered the criteria or sort specifiers, the refreshed data is discarded so that it cannot replace the newer results. The callback still fires, once the data for the new criteria has arrived.
 
 If data is being edited or has been edited without being saved when `refreshData()` is called, the data will be retained so you can save it after the refresh is complete. If you however want to throw away your edited but unsaved data when calling `refreshData()` you first need to call [ListGrid.discardAllEdits](#method-listgriddiscardalledits) which will discard any unsaved edited data.
 
@@ -5272,7 +5302,7 @@ This method will return a row range summary display value containing the current
 
 The [RowRangeDisplay](RowRangeDisplay.md#class-rowrangedisplay) label autoChild shows this value as its contents.
 
-The format of the display value is governed by the [RowRangeDisplayStyle](../reference_2.md#type-rowrangedisplaystyle)
+The format of the display value is governed by the [RowRangeDisplayStyle](../reference_2.md#type-rowrangedisplaystyle). While the grid is grouped, [ListGrid.groupedRowRangeDisplayValue](ListGrid_1.md#attr-listgridgroupedrowrangedisplayvalue) is used instead of a template showing the row range.
 
 ### Returns
 
@@ -6369,6 +6399,8 @@ Selected state is not supported if the component has no dataSource, or the dataS
 
 ### Description
 Retrieves the [row count](ResultSet.md#method-resultsetgetrowcount) for the grid, which may differ from the reported [data length](ResultSet.md#method-resultsetgetlength) if [progressive loading](DataSource.md#attr-datasourceprogressiveloading) is enabled.
+
+When the grid is [grouped](#method-listgridgroupby), this is the count of records in the [ungrouped data](#method-listgridgetoriginaldata), so group header rows are not counted and the value does not change as groups are opened or closed.
 
 See also [ListGrid.getRowCountStatus](#method-listgridgetrowcountstatus)
 

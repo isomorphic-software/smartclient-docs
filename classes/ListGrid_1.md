@@ -457,7 +457,7 @@ The following variables are available for evaluation within this string:
 ## Attr: ListGrid.rowSpanSelectionMode
 
 ### Description
-Chooses the selection mode when [ListGrid.useRowSpanStyling](#attr-listgriduserowspanstyling) is enabled. See [RowSpanSelectionMode](../reference.md#type-rowspanselectionmode).
+Chooses the selection mode when [ListGrid.useRowSpanStyling](#attr-listgriduserowspanstyling) is enabled. See [RowSpanSelectionMode](../reference_2.md#type-rowspanselectionmode).
 
 **Flags**: IR
 
@@ -2858,7 +2858,7 @@ Enables various styling behaviors that potentially make sense when [ListGrid.get
 
 *   computes [banded styling](#attr-listgridalternaterecordstyles) based on the span of the cell in the left-most column
 *   enables [cell-level selection](#attr-listgridcanselectcells), including [cell-level rollover](#attr-listgridusecellrollovers) styling
-*   enables row-span-sensitive cell selection. See also [RowSpanSelectionMode](../reference.md#type-rowspanselectionmode) for available behaviors
+*   enables row-span-sensitive cell selection. See also [RowSpanSelectionMode](../reference_2.md#type-rowspanselectionmode) for available behaviors
 
 Because this setting enables [ListGrid.canSelectCells](#attr-listgridcanselectcells), it is incompatible with any APIs that expect a record-oriented data model.
 
@@ -4536,22 +4536,6 @@ When using [ListGrid.autoFitFieldWidths](#attr-listgridautofitfieldwidths), padd
 **Flags**: IR
 
 ---
-## Attr: ListGrid.canGroupBy
-
-### Description
-If false, grouping via context menu will be disabled.
-
-### Groups
-
-- grouping
-
-### See Also
-
-- [ListGrid.groupBy](ListGrid_2.md#method-listgridgroupby)
-
-**Flags**: IRW
-
----
 ## Attr: ListGrid.asyncErrorCellValue
 
 ### Description
@@ -4566,6 +4550,22 @@ This is the grid-wide setting. [ListGridField.asyncErrorCellValue](ListGridField
 ### See Also
 
 - [DataBoundComponent.isValuePendingAsyncOrAsyncError](DataBoundComponent.md#method-databoundcomponentisvaluependingasyncorasyncerror)
+
+**Flags**: IRW
+
+---
+## Attr: ListGrid.canGroupBy
+
+### Description
+If false, grouping via context menu will be disabled.
+
+### Groups
+
+- grouping
+
+### See Also
+
+- [ListGrid.groupBy](ListGrid_2.md#method-listgridgroupby)
 
 **Flags**: IRW
 
@@ -4766,6 +4766,23 @@ If this listGrid is showing the 'newRecordRow' (used for adding new rows to the 
 - i18nMessages
 
 **Flags**: IR
+
+---
+## Attr: ListGrid.groupedRowRangeDisplayValue
+
+### Description
+Dynamic String specifying the format for the [row range summary value](ListGrid_2.md#method-listgridgetrowrangedisplayvalue) while the grid is [grouped](ListGrid_2.md#method-listgridgroupby), used in place of [ListGrid.fullRowRangeDisplayValue](#attr-listgridfullrowrangedisplayvalue) and [ListGrid.briefRowRangeDisplayValue](#attr-listgridbriefrowrangedisplayvalue). No row range is shown, because the visible rows include group headers and depend on which groups are open.
+
+The following variables are available for evaluation within this string:
+
+*   `rowCount`: the [formatted row count](ListGrid_2.md#method-listgridgetformattedrowcount), which counts records only, not group headers
+*   `groupCount`: the number of top-level groups, as a [locale-formatted number](NumberUtil.md#classmethod-numberutiltolocalizedstring)
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IRW
 
 ---
 ## Attr: ListGrid.singleCellValueProperty
@@ -9714,33 +9731,5 @@ Note that if this.autoSaveEdits is true, this may cause a save of the current ed
 - editing
 
 **Flags**: IRW
-
----
-## Method: ListGrid.cellErrorIconOver
-
-### Description
-Optional stringMethod to fire when the mouse moves over the error icon of a cell with validation errors.
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| record | [ListGridRecord](#type-listgridrecord) | false | — | cell record as returned by getCellRecord() |
-| rowNum | [number](#type-number) | false | — | row number for the cell |
-| colNum | [number](#type-number) | false | — | column number of the cell |
-
-### Returns
-
-`[boolean](../reference.md#type-boolean)` — false to suppress the default behavior (show a standard error message hover)
-
-### Groups
-
-- events
-
-### See Also
-
-- [ListGrid.showErrorIcons](#attr-listgridshowerroricons)
-
-**Flags**: A
 
 ---

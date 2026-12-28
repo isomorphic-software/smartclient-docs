@@ -4,6 +4,40 @@
 
 ---
 
+## Attr: ListGrid.divGrid
+
+### Description
+When enabled along with [ListGrid.centralStyling](ListGrid_1.md#attr-listgridcentralstyling), uses DIV-based rendering instead of TABLE/TR/TD elements. Each row is an independent layout container with fixed-width cell DIVs, eliminating the browser's table-wide column-width resolution during First Touch (the first offsetHeight/offsetWidth read after DOM insertion).
+
+DIV-based rendering also eliminates inner clipping DIVs (clipDivs) since DIV elements handle `overflow:hidden` correctly, unlike TD elements which require an inner wrapper.
+
+When set to null (the default), automatically enabled for all browsers where measurements show 30-65% First Touch improvement for large grids. Set to `true` to force-enable or `false` to force-disable.
+
+Requires [ListGrid.centralStyling](ListGrid_1.md#attr-listgridcentralstyling) (CSS nth-child handles column widths since TABLE COLGROUP is not used in DIV mode). Automatically disabled when [row spanning](ListGrid_1.md#attr-listgridallowrowspanning) is active, since there is no ROWSPAN equivalent for DIV elements.
+
+**Styling differences:** In divGrid mode, [GridRenderer.cellPadding](GridRenderer.md#attr-gridrenderercellpadding) is not applied via HTML attributes (since DIVs don't support CELLPADDING). Cell padding must be defined in the [ListGrid.baseStyle](ListGrid_1.md#attr-listgridbasestyle) CSS class. Vertical row spacing can also be achieved via `tableStyle` CSS using `border-collapse:separate` with `border-spacing`. **Note:** Since divGrid mode is now enabled by default, applications that relied on the default 2px `cellPadding` in TABLE mode may need to add explicit padding to their `baseStyle` CSS.
+
+**Asymmetric border handling:** divGrid mode handles asymmetric borders between cell states (e.g., different border widths for base vs selected styles) better than TABLE mode. In TABLE mode, changing border sizes can cause row heights to shift; in divGrid mode, row heights remain stable due to `box-sizing:border-box` on cell DIVs.
+
+### Groups
+
+- performance
+
+**Flags**: IR
+
+---
+## Attr: ListGrid.styleName
+
+### Description
+Default CSS class for the ListGrid as a whole.
+
+### Groups
+
+- appearance
+
+**Flags**: IRW
+
+---
 ## Attr: ListGrid.fieldVisibilitySubmenuTitle
 
 ### Description
@@ -846,7 +880,7 @@ Change the [ListGridField.icon](ListGridField.md#attr-listgridfieldicon) for a f
 | Name | Type | Optional | Default | Description |
 |------|------|----------|---------|-------------|
 | fieldName | [String](#type-string) | false | — | field to update |
-| icon | [SCImgURL](../reference.md#type-scimgurl) | false | — | icon for the field |
+| icon | [SCImgURL](../reference_2.md#type-scimgurl) | false | — | icon for the field |
 
 ---
 ## Method: ListGrid.setCanRemoveRecords
@@ -937,7 +971,7 @@ Handle a hover over a button in the header.
 
 ### See Also
 
-- [ListGrid.headerHoverHTML](#method-listgridheaderhoverhtml)
+- [ListGrid.headerHoverHTML](ListGrid_3.md#method-listgridheaderhoverhtml)
 
 **Flags**: A
 
@@ -1541,7 +1575,7 @@ Returns the appropriate valueIcon for a cell based on the field and the data val
 
 ### Returns
 
-`[SCImgURL](../reference.md#type-scimgurl)` — url for the icon
+`[SCImgURL](../reference_2.md#type-scimgurl)` — url for the icon
 
 ### Groups
 
@@ -2673,7 +2707,7 @@ Note that the record to be matched must already be loaded in the grid - no fetch
 ### Description
 Handle a click in the list header.
 
-By default, calls [ListGrid.sort](#method-listgridsort) to sort by the field that was clicked, if [sorting is enabled](ListGrid_1.md#attr-listgridcansort), and calls [ListGrid.autoFitField](#method-listgridautofitfield) if [ListGrid.canAutoFitFields](ListGrid_1.md#attr-listgridcanautofitfields) is true and [ListGrid.headerAutoFitEvent](ListGrid_1.md#attr-listgridheaderautofitevent) is set to `"click"`.
+By default, calls [ListGrid.sort](ListGrid_3.md#method-listgridsort) to sort by the field that was clicked, if [sorting is enabled](ListGrid_1.md#attr-listgridcansort), and calls [ListGrid.autoFitField](#method-listgridautofitfield) if [ListGrid.canAutoFitFields](ListGrid_1.md#attr-listgridcanautofitfields) is true and [ListGrid.headerAutoFitEvent](ListGrid_1.md#attr-listgridheaderautofitevent) is set to `"click"`.
 
 ### Parameters
 
@@ -5313,7 +5347,7 @@ Change the [ListGridField.cellIcon](ListGridField.md#attr-listgridfieldcellicon)
 | Name | Type | Optional | Default | Description |
 |------|------|----------|---------|-------------|
 | fieldName | [String](#type-string) | false | — | field to update |
-| cellIcon | [SCImgURL](../reference.md#type-scimgurl) | false | — | new cellIcon for the field |
+| cellIcon | [SCImgURL](../reference_2.md#type-scimgurl) | false | — | new cellIcon for the field |
 
 ---
 ## Method: ListGrid.getExportTextColor
@@ -5371,9 +5405,11 @@ Notification method executed whenever the groupState of this grid changes. Group
 ### Description
 Unlike [invalidateCache](#method-listgridinvalidatecache) this will perform an asynchronous (background) refresh of this component's data and then call the provided callback method on completion. A grid needs to have a [DataSource](DataSource_1.md#class-datasource) associated with it to use this method.
 
-If `refreshData()` is called while the grid is waiting for a response from [ListGrid.fetchData](#method-listgridfetchdata) the `refreshData()` call will be aborted. This is because the fetch has higher priority.
+`refreshData()` works whether or not the grid has been drawn, so a grid that is not yet visible (for example, in a Tab that has never been selected) can be kept current. If the grid has never fetched, `refreshData()` performs the grid's first fetch, using the same criteria and request properties as [ListGrid.autoFetchData](ListGrid_1.md#attr-listgridautofetchdata) would.
 
-If [ListGrid.fetchData](#method-listgridfetchdata) is called while the grid is waiting for a response from `refreshData()` and the `fetchData()` call has altered the criteria or sort specifiers, the `refreshData()` call will be aborted.
+If `refreshData()` is called while the grid is waiting for a response from [ListGrid.fetchData](#method-listgridfetchdata), no additional request is sent, since the pending fetch already delivers current data; the callback fires once that fetch completes.
+
+If [ListGrid.fetchData](#method-listgridfetchdata) is called while the grid is waiting for a response from `refreshData()`, and the `fetchData()` call has altered the criteria or sort specifiers, the refreshed data is discarded so that it cannot replace the newer results. The callback still fires, once the data for the new criteria has arrived.
 
 If data is being edited or has been edited without being saved when `refreshData()` is called, the data will be retained so you can save it after the refresh is complete. If you however want to throw away your edited but unsaved data when calling `refreshData()` you first need to call [ListGrid.discardAllEdits](#method-listgriddiscardalledits) which will discard any unsaved edited data.
 
@@ -5955,7 +5991,7 @@ This method will return a row range summary display value containing the current
 
 The [RowRangeDisplay](RowRangeDisplay.md#class-rowrangedisplay) label autoChild shows this value as its contents.
 
-The format of the display value is governed by the [RowRangeDisplayStyle](../reference_2.md#type-rowrangedisplaystyle)
+The format of the display value is governed by the [RowRangeDisplayStyle](../reference_2.md#type-rowrangedisplaystyle). While the grid is grouped, [ListGrid.groupedRowRangeDisplayValue](ListGrid_1.md#attr-listgridgroupedrowrangedisplayvalue) is used instead of a template showing the row range.
 
 ### Returns
 
@@ -6873,7 +6909,7 @@ Embedded components become children of the grid and will stay attached to a reco
 
 If `position` is set to `"expand"`, embedded components may offer a resize interface, eg, by setting [canDragResize](ListGridField.md#attr-listgridfieldcandragresize):true, and the grid will react accordingly, growing or shrinking the record to match the embedded component's new extents.
 
-Embedded components can be explicitly removed with [ListGrid.removeEmbeddedComponent](#method-listgridremoveembeddedcomponent).
+Embedded components can be explicitly removed with [ListGrid.removeEmbeddedComponent](ListGrid_3.md#method-listgridremoveembeddedcomponent).
 
 If a record is removed from the dataset or is replaced in the dataset, for example, it is eliminated through filtering (removes record) or is successfully edited in a databound grid (replaces record), the component is cleared but not logically removed from the grid. It is the responsibility of code that sets up the embedded component to remove it if the record is removed from the dataSet.
 
@@ -7110,6 +7146,8 @@ Selected state is not supported if the component has no dataSource, or the dataS
 
 ### Description
 Retrieves the [row count](ResultSet.md#method-resultsetgetrowcount) for the grid, which may differ from the reported [data length](ResultSet.md#method-resultsetgetlength) if [progressive loading](DataSource_1.md#attr-datasourceprogressiveloading) is enabled.
+
+When the grid is [grouped](#method-listgridgroupby), this is the count of records in the [ungrouped data](#method-listgridgetoriginaldata), so group header rows are not counted and the value does not change as groups are opened or closed.
 
 See also [ListGrid.getRowCountStatus](#method-listgridgetrowcountstatus)
 
@@ -7934,7 +7972,7 @@ See also [ListGrid.getRollOverCanvas](#method-listgridgetrollovercanvas).
 ### Description
 Returns the current [SortSpecifiers](../reference_2.md#object-sortspecifier) for this ListGrid. Will return null if this grid has never been sorted (and has no specified [ListGrid.initialSort](#attr-listgridinitialsort) or [ListGrid.sortField](ListGrid_1.md#attr-listgridsortfield)).
 
-Note that if sorting was applied via [ListGrid.sort](#method-listgridsort) \[rather than [ListGrid.setSort](#method-listgridsetsort)\] the sortSpecifiers returned will have been created based on the specified sort field / direction passed into [ListGrid.sort](#method-listgridsort).
+Note that if sorting was applied via [ListGrid.sort](ListGrid_3.md#method-listgridsort) \[rather than [ListGrid.setSort](#method-listgridsetsort)\] the sortSpecifiers returned will have been created based on the specified sort field / direction passed into [ListGrid.sort](ListGrid_3.md#method-listgridsort).
 
 ### Returns
 
@@ -9094,81 +9132,6 @@ If the property is not explicitly set, default implementation will return `"sepa
 ### Groups
 
 - accessibility
-
-**Flags**: A
-
----
-## Method: ListGrid.sort
-
-### Description
-Sort this grid's data, with the option to explicitly specify a single field to sort by and sort direction.
-
-If sortField is not provided and listGrid.sortField is undefined, the data will be sorted by the first sortable column according to [ListGridField.sortDirection](ListGridField.md#attr-listgridfieldsortdirection) if specified, or [ListGrid.sortDirection](ListGrid_1.md#attr-listgridsortdirection).
-
-ListGrids also support multiple-field sorting. See [ListGrid.setSort](#method-listgridsetsort) for details.
-
-Note that for editable grids, sorting is performed by underlying data values, not for unsaved [pending edit values](#method-listgridgeteditvalues). When the user saves edits in a sorted grid, the grid will automatically be [unsorted](#method-listgridunsort). See [editing](../kb_topics/editing.md#kb-topic-grid-editing) for further details.
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| sortField | [String](#type-string)|[number](#type-number) | true | — | the field name or column number to sort by |
-| sortDirection | [SortDirection](../reference_2.md#type-sortdirection) | true | — | the direction to sort in |
-
-### Returns
-
-`[Boolean](#type-boolean)` — sorting worked
-
-### Groups
-
-- sorting
-
-### See Also
-
-- [SortDirection](../reference_2.md#type-sortdirection)
-
----
-## Method: ListGrid.removeEmbeddedComponent
-
-### Description
-Removes an embedded component previously associated with the provided record. If a Canvas is passed as the `record` parameter, it is assumed to be a component and the record is detected automatically from it. If `destroyOnUnEmbed` is `true` for the component, it will also be destroyed.
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| record | [ListGridRecord](#type-listgridrecord)|[Canvas](#type-canvas) | false | — | record that the component was previously attached to or the component itself |
-| component | [Integer](../reference_2.md#type-integer)|[Canvas](#type-canvas) | true | — | component to unembed, or the colNum in which it appears |
-
-**Flags**: A
-
----
-## Method: ListGrid.headerHoverHTML
-
-### Description
-Returns the HTML that is displayed by the default [headerHover](#method-listgridheaderhover) handler.
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| fieldNum | [number](#type-number) | false | — | field number for the header that was hovered |
-| defaultHTML | [HTMLString](../reference.md#type-htmlstring) | false | — | the HTML that would have been displayed by default |
-
-### Returns
-
-`[HTMLString](../reference.md#type-htmlstring)` — HTML to be displayed in the hover. Return `null` or an empty string (`""`) to suppress the hover.
-
-### Groups
-
-- hovers
-- gridHeader
-
-### See Also
-
-- [ListGrid.showClippedHeaderTitlesOnHover](ListGrid_1.md#attr-listgridshowclippedheadertitlesonhover)
-- [ListGrid.clipHeaderTitles](ListGrid_1.md#attr-listgridclipheadertitles)
 
 **Flags**: A
 

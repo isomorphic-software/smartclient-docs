@@ -1657,7 +1657,7 @@ This setting also controls group header titles in [grouped](ListGrid_2.md#method
 ## Attr: ListGrid.canSort
 
 ### Description
-Enables or disables interactive sorting behavior for this listGrid. Does not affect sorting by direct calls to the [sort](ListGrid_2.md#method-listgridsort) or [setSort](ListGrid_2.md#method-listgridsetsort) methods.
+Enables or disables interactive sorting behavior for this listGrid. Does not affect sorting by direct calls to the [sort](ListGrid_3.md#method-listgridsort) or [setSort](ListGrid_2.md#method-listgridsetsort) methods.
 
 ### Groups
 
@@ -4322,7 +4322,7 @@ If we're showing a [headerContextMenu](#attr-listgridshowheadercontextmenu) for 
 ## Attr: ListGrid.sortAscendingImage
 
 ### Description
-Image to show when sorted in ascending order. Can be either a regular [SCImgURL](../reference.md#type-scimgurl) src, or an [ImgHTMLProperties](../reference_2.md#object-imghtmlproperties) object.
+Image to show when sorted in ascending order. Can be either a regular [SCImgURL](../reference_2.md#type-scimgurl) src, or an [ImgHTMLProperties](../reference_2.md#object-imghtmlproperties) object.
 
 ### See Also
 
@@ -4559,7 +4559,7 @@ If true, causes the [summaryRow](#attr-listgridsummaryrow) component to be hidde
 ## Attr: ListGrid.trackerImage
 
 ### Description
-Default image to use for the dragTracker when things are dragged within or out of this list. Can be either a regular [SCImgURL](../reference.md#type-scimgurl) src, or an [ImgHTMLProperties](../reference_2.md#object-imghtmlproperties) object.
+Default image to use for the dragTracker when things are dragged within or out of this list. Can be either a regular [SCImgURL](../reference_2.md#type-scimgurl) src, or an [ImgHTMLProperties](../reference_2.md#object-imghtmlproperties) object.
 
 ### Groups
 
@@ -4919,6 +4919,23 @@ If this listGrid is showing the 'newRecordRow' (used for adding new rows to the 
 - i18nMessages
 
 **Flags**: IR
+
+---
+## Attr: ListGrid.groupedRowRangeDisplayValue
+
+### Description
+Dynamic String specifying the format for the [row range summary value](ListGrid_2.md#method-listgridgetrowrangedisplayvalue) while the grid is [grouped](ListGrid_2.md#method-listgridgroupby), used in place of [ListGrid.fullRowRangeDisplayValue](#attr-listgridfullrowrangedisplayvalue) and [ListGrid.briefRowRangeDisplayValue](#attr-listgridbriefrowrangedisplayvalue). No row range is shown, because the visible rows include group headers and depend on which groups are open.
+
+The following variables are available for evaluation within this string:
+
+*   `rowCount`: the [formatted row count](ListGrid_2.md#method-listgridgetformattedrowcount), which counts records only, not group headers
+*   `groupCount`: the number of top-level groups, as a [locale-formatted number](NumberUtil.md#classmethod-numberutiltolocalizedstring)
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IRW
 
 ---
 ## Attr: ListGrid.singleCellValueProperty
@@ -5612,7 +5629,7 @@ This setting only applies to the [ResultSet](ResultSet.md#class-resultset) autom
 ### Description
 Specifies a list of icons that can be used in [hilites](DataBoundComponent.md#method-databoundcomponentedithilites).
 
-`hiliteIcons` should be specified as an Array of [SCImgURL](../reference.md#type-scimgurl). When present, the hilite editing interface shown when [DataBoundComponent.editHilites](DataBoundComponent.md#method-databoundcomponentedithilites) is called will offer the user a drop down for picking one of these icons when defining either a simple or advanced hilite rule.
+`hiliteIcons` should be specified as an Array of [SCImgURL](../reference_2.md#type-scimgurl). When present, the hilite editing interface shown when [DataBoundComponent.editHilites](DataBoundComponent.md#method-databoundcomponentedithilites) is called will offer the user a drop down for picking one of these icons when defining either a simple or advanced hilite rule.
 
 If the user picks an icon, the created hiliting rule will have [Hilite.icon](Hilite.md#attr-hiliteicon) set to the chosen icon. [DataBoundComponent.hiliteIconPosition](DataBoundComponent.md#attr-databoundcomponenthiliteiconposition) controls where the icon will appear for that field -- the default is that it appears in front of the normal cell content. This can also be overridden at the field level.
 
@@ -5626,7 +5643,7 @@ If the user picks an icon, the created hiliting rule will have [Hilite.icon](Hil
 ## Attr: ListGrid.sortDescendingImage
 
 ### Description
-Image to show when sorted in descending order. Can be either a regular [SCImgURL](../reference.md#type-scimgurl) src, or an [ImgHTMLProperties](../reference_2.md#object-imghtmlproperties) object.
+Image to show when sorted in descending order. Can be either a regular [SCImgURL](../reference_2.md#type-scimgurl) src, or an [ImgHTMLProperties](../reference_2.md#object-imghtmlproperties) object.
 
 ### Groups
 
@@ -5774,7 +5791,7 @@ Specifies the field by which this grid should be initially sorted. Can be set to
 
 ListGrids also support being initialized with multiple-field sort via [ListGrid.initialSort](ListGrid_2.md#attr-listgridinitialsort). If initialSort is specified, it will be used in preference to this property.
 
-To sort the grid after it has been initialized, use [ListGrid.sort](ListGrid_2.md#method-listgridsort) or [ListGrid.setSort](ListGrid_2.md#method-listgridsetsort). Details about the current sort of a live grid can be retrieved by calling [ListGrid.getSortField](ListGrid_3.md#method-listgridgetsortfield) or [ListGrid.getSort](ListGrid_2.md#method-listgridgetsort)
+To sort the grid after it has been initialized, use [ListGrid.sort](ListGrid_3.md#method-listgridsort) or [ListGrid.setSort](ListGrid_2.md#method-listgridsetsort). Details about the current sort of a live grid can be retrieved by calling [ListGrid.getSortField](ListGrid_3.md#method-listgridgetsortfield) or [ListGrid.getSort](ListGrid_2.md#method-listgridgetsort)
 
 ### Groups
 
@@ -7836,7 +7853,7 @@ Note that the [summaryRow autoChild](#attr-listgridsummaryrow) will be created t
 ### Description
 Sorting direction of this ListGrid. If specified when the ListGrid is initialized, this property will be the default sorting direction for the [ListGrid.sortField](#attr-listgridsortfield). May be overridden by specifying [ListGridField.sortDirection](ListGridField.md#attr-listgridfieldsortdirection).
 
-After initialization, this property will be updated on [ListGrid.sort](ListGrid_2.md#method-listgridsort) or [ListGrid.setSort](ListGrid_2.md#method-listgridsetsort) to reflect the current sort direction of the grid. When this grid is sorted by multiple fields, the grid's sortDirection reflects the sort direction of the primary sort field.
+After initialization, this property will be updated on [ListGrid.sort](ListGrid_3.md#method-listgridsort) or [ListGrid.setSort](ListGrid_2.md#method-listgridsetsort) to reflect the current sort direction of the grid. When this grid is sorted by multiple fields, the grid's sortDirection reflects the sort direction of the primary sort field.
 
 Note: A side effect of [ListGrid.setSort](ListGrid_2.md#method-listgridsetsort) is that it updates the grid's `sortDirection` to the direction of the first sort. In particular, if there is an [ListGrid.initialSort](ListGrid_2.md#attr-listgridinitialsort) or [ListGrid.sortField](#attr-listgridsortfield), then `sortDirection` will be updated during initialization to the direction of the first sort.
 
@@ -8407,7 +8424,7 @@ If true and a header button's title is clipped, then a hover containing the full
 ### See Also
 
 - [ListGrid.headerTitleClipped](ListGrid_2.md#method-listgridheadertitleclipped)
-- [ListGrid.headerHoverHTML](ListGrid_2.md#method-listgridheaderhoverhtml)
+- [ListGrid.headerHoverHTML](ListGrid_3.md#method-listgridheaderhoverhtml)
 
 **Flags**: IRA
 
@@ -9576,40 +9593,6 @@ Controls whether a checkbox for selecting all records appears in the header with
 ### Groups
 
 - selection
-
-**Flags**: IRW
-
----
-## Attr: ListGrid.divGrid
-
-### Description
-When enabled along with [ListGrid.centralStyling](#attr-listgridcentralstyling), uses DIV-based rendering instead of TABLE/TR/TD elements. Each row is an independent layout container with fixed-width cell DIVs, eliminating the browser's table-wide column-width resolution during First Touch (the first offsetHeight/offsetWidth read after DOM insertion).
-
-DIV-based rendering also eliminates inner clipping DIVs (clipDivs) since DIV elements handle `overflow:hidden` correctly, unlike TD elements which require an inner wrapper.
-
-When set to null (the default), automatically enabled for all browsers where measurements show 30-65% First Touch improvement for large grids. Set to `true` to force-enable or `false` to force-disable.
-
-Requires [ListGrid.centralStyling](#attr-listgridcentralstyling) (CSS nth-child handles column widths since TABLE COLGROUP is not used in DIV mode). Automatically disabled when [row spanning](#attr-listgridallowrowspanning) is active, since there is no ROWSPAN equivalent for DIV elements.
-
-**Styling differences:** In divGrid mode, [GridRenderer.cellPadding](GridRenderer.md#attr-gridrenderercellpadding) is not applied via HTML attributes (since DIVs don't support CELLPADDING). Cell padding must be defined in the [ListGrid.baseStyle](#attr-listgridbasestyle) CSS class. Vertical row spacing can also be achieved via `tableStyle` CSS using `border-collapse:separate` with `border-spacing`. **Note:** Since divGrid mode is now enabled by default, applications that relied on the default 2px `cellPadding` in TABLE mode may need to add explicit padding to their `baseStyle` CSS.
-
-**Asymmetric border handling:** divGrid mode handles asymmetric borders between cell states (e.g., different border widths for base vs selected styles) better than TABLE mode. In TABLE mode, changing border sizes can cause row heights to shift; in divGrid mode, row heights remain stable due to `box-sizing:border-box` on cell DIVs.
-
-### Groups
-
-- performance
-
-**Flags**: IR
-
----
-## Attr: ListGrid.styleName
-
-### Description
-Default CSS class for the ListGrid as a whole.
-
-### Groups
-
-- appearance
 
 **Flags**: IRW
 

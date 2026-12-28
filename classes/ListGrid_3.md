@@ -4,6 +4,81 @@
 
 ---
 
+## Method: ListGrid.sort
+
+### Description
+Sort this grid's data, with the option to explicitly specify a single field to sort by and sort direction.
+
+If sortField is not provided and listGrid.sortField is undefined, the data will be sorted by the first sortable column according to [ListGridField.sortDirection](ListGridField.md#attr-listgridfieldsortdirection) if specified, or [ListGrid.sortDirection](ListGrid_1.md#attr-listgridsortdirection).
+
+ListGrids also support multiple-field sorting. See [ListGrid.setSort](ListGrid_2.md#method-listgridsetsort) for details.
+
+Note that for editable grids, sorting is performed by underlying data values, not for unsaved [pending edit values](ListGrid_2.md#method-listgridgeteditvalues). When the user saves edits in a sorted grid, the grid will automatically be [unsorted](ListGrid_2.md#method-listgridunsort). See [editing](../kb_topics/editing.md#kb-topic-grid-editing) for further details.
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| sortField | [String](#type-string)|[number](#type-number) | true | — | the field name or column number to sort by |
+| sortDirection | [SortDirection](../reference_2.md#type-sortdirection) | true | — | the direction to sort in |
+
+### Returns
+
+`[Boolean](#type-boolean)` — sorting worked
+
+### Groups
+
+- sorting
+
+### See Also
+
+- [SortDirection](../reference_2.md#type-sortdirection)
+
+---
+## Method: ListGrid.removeEmbeddedComponent
+
+### Description
+Removes an embedded component previously associated with the provided record. If a Canvas is passed as the `record` parameter, it is assumed to be a component and the record is detected automatically from it. If `destroyOnUnEmbed` is `true` for the component, it will also be destroyed.
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| record | [ListGridRecord](#type-listgridrecord)|[Canvas](#type-canvas) | false | — | record that the component was previously attached to or the component itself |
+| component | [Integer](../reference_2.md#type-integer)|[Canvas](#type-canvas) | true | — | component to unembed, or the colNum in which it appears |
+
+**Flags**: A
+
+---
+## Method: ListGrid.headerHoverHTML
+
+### Description
+Returns the HTML that is displayed by the default [headerHover](ListGrid_2.md#method-listgridheaderhover) handler.
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| fieldNum | [number](#type-number) | false | — | field number for the header that was hovered |
+| defaultHTML | [HTMLString](../reference.md#type-htmlstring) | false | — | the HTML that would have been displayed by default |
+
+### Returns
+
+`[HTMLString](../reference.md#type-htmlstring)` — HTML to be displayed in the hover. Return `null` or an empty string (`""`) to suppress the hover.
+
+### Groups
+
+- hovers
+- gridHeader
+
+### See Also
+
+- [ListGrid.showClippedHeaderTitlesOnHover](ListGrid_1.md#attr-listgridshowclippedheadertitlesonhover)
+- [ListGrid.clipHeaderTitles](ListGrid_1.md#attr-listgridclipheadertitles)
+
+**Flags**: A
+
+---
 ## Method: ListGrid.rowEditorEnter
 
 ### Description

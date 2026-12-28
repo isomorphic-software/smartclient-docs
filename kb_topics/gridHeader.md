@@ -15,7 +15,7 @@ The toolbar header provides UI for interacting with the ListGrid fields directly
 - [ListGrid.setHeaderHeight](../classes/ListGrid_2.md#method-listgridsetheaderheight)
 - [ListGrid.setShowHeader](../classes/ListGrid_2.md#method-listgridsetshowheader)
 - [ListGrid.headerTitleClipped](../classes/ListGrid_2.md#method-listgridheadertitleclipped)
-- [ListGrid.headerHoverHTML](../classes/ListGrid_2.md#method-listgridheaderhoverhtml)
+- [ListGrid.headerHoverHTML](../classes/ListGrid_3.md#method-listgridheaderhoverhtml)
 - [ListGrid.headerClick](../classes/ListGrid_2.md#method-listgridheaderclick)
 - [ListGrid.headerDoubleClick](../classes/ListGrid_2.md#method-listgridheaderdoubleclick)
 - [ListGrid.displayHeaderContextMenu](../classes/ListGrid_2.md#method-listgriddisplayheadercontextmenu)

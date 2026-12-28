@@ -426,7 +426,7 @@ If unset, but [ListGridField.imageURLPrefix](#attr-listgridfieldimageurlprefix) 
 ## Attr: ListGridField.valueIcons
 
 ### Description
-This property is a mapping from data values for this field to [urls](../reference.md#type-scimgurl) for icons to display for those data values.
+This property is a mapping from data values for this field to [urls](../reference_2.md#type-scimgurl) for icons to display for those data values.
 
 For example, given a field named "status" with possible values "Normal", "Slow", "Offline", the follow definition would show various icons for that field:
 
@@ -805,7 +805,7 @@ If using an icon for this button, whether to switch the icon image if the button
 ## Attr: ListGridField.sortDirection
 
 ### Description
-Specifies the default sorting direction for this column. If specified on the [default sort field](ListGrid_1.md#attr-listgridsortfield) for the listGrid, sorting occurs automatically, otherwise this will be the default direction when the user clicks the field header, or calls [ListGrid.sort](ListGrid_2.md#method-listgridsort) without specifying an explicit sort direction.
+Specifies the default sorting direction for this column. If specified on the [default sort field](ListGrid_1.md#attr-listgridsortfield) for the listGrid, sorting occurs automatically, otherwise this will be the default direction when the user clicks the field header, or calls [ListGrid.sort](ListGrid_3.md#method-listgridsort) without specifying an explicit sort direction.
 
 Overrides [ListGrid.sortDirection](ListGrid_1.md#attr-listgridsortdirection).
 
@@ -2310,7 +2310,7 @@ If this ListGrid is showing a filter row, this property can be used to apply a d
 ## Attr: ListGridField.canSort
 
 ### Description
-Enables or disables sorting by this column. If false, interactive sorting via header-clicks or menu-items will have no effect, but direct scripted calls to [sort()](ListGrid_2.md#method-listgridsort) or [setSort()](ListGrid_2.md#method-listgridsetsort) will work as expected.
+Enables or disables sorting by this column. If false, interactive sorting via header-clicks or menu-items will have no effect, but direct scripted calls to [sort()](ListGrid_3.md#method-listgridsort) or [setSort()](ListGrid_2.md#method-listgridsetsort) will work as expected.
 
 ### Groups
 
@@ -2318,7 +2318,7 @@ Enables or disables sorting by this column. If false, interactive sorting via he
 
 ### See Also
 
-- [ListGrid.sort](ListGrid_2.md#method-listgridsort)
+- [ListGrid.sort](ListGrid_3.md#method-listgridsort)
 - [ListGrid.canSort](ListGrid_1.md#attr-listgridcansort)
 
 **Flags**: IRW

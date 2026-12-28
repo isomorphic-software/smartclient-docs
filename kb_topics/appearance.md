@@ -457,7 +457,7 @@ Properties defining an object's appearance
 - [DetailViewer.separatorStyle](../classes/DetailViewer.md#attr-detailviewerseparatorstyle)
 - [DetailViewer.datetimeFormatter](../classes/DetailViewer.md#attr-detailviewerdatetimeformatter)
 - [DetailViewer.timeFormatter](../classes/DetailViewer.md#attr-detailviewertimeformatter)
-- [ListGrid.styleName](../classes/ListGrid_1.md#attr-listgridstylename)
+- [ListGrid.styleName](../classes/ListGrid_2.md#attr-listgridstylename)
 - [ListGrid.groupIconStyle](../classes/ListGrid_1.md#attr-listgridgroupiconstyle)
 - [ListGridField.type](../classes/ListGridField.md#attr-listgridfieldtype)
 - [ListGridField.title](../classes/ListGridField.md#attr-listgridfieldtitle)

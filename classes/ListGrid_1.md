@@ -4700,6 +4700,23 @@ If this listGrid is showing the 'newRecordRow' (used for adding new rows to the 
 **Flags**: IR
 
 ---
+## Attr: ListGrid.groupedRowRangeDisplayValue
+
+### Description
+Dynamic String specifying the format for the [row range summary value](ListGrid_2.md#method-listgridgetrowrangedisplayvalue) while the grid is [grouped](ListGrid_2.md#method-listgridgroupby), used in place of [ListGrid.fullRowRangeDisplayValue](#attr-listgridfullrowrangedisplayvalue) and [ListGrid.briefRowRangeDisplayValue](#attr-listgridbriefrowrangedisplayvalue). No row range is shown, because the visible rows include group headers and depend on which groups are open.
+
+The following variables are available for evaluation within this string:
+
+*   `rowCount`: the [formatted row count](ListGrid_2.md#method-listgridgetformattedrowcount), which counts records only, not group headers
+*   `groupCount`: the number of top-level groups, as a [locale-formatted number](NumberUtil.md#classmethod-numberutiltolocalizedstring)
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IRW
+
+---
 ## Attr: ListGrid.singleCellValueProperty
 
 ### Description
@@ -6264,18 +6281,6 @@ An automatically generated field that can be dragged to drag the current selecti
 **Flags**: IR
 
 ---
-## Attr: ListGrid.warnOnRemovalMessage
-
-### Description
-Warning message to show the user on a click on the 'remove' icon if [ListGrid.canRemoveRecords](#attr-listgridcanremoverecords) is true and [ListGrid.warnOnRemoval](#attr-listgridwarnonremoval) is true.
-
-### Groups
-
-- i18nMessages
-
-**Flags**: IRW
-
----
 ## Attr: ListGrid.rowRangeDisplayStyle
 
 ### Description
@@ -6284,6 +6289,18 @@ How should the [ListGrid.getFormattedRowRange](ListGrid_2.md#method-listgridgetf
 ### Groups
 
 - rowRangeDisplay
+
+**Flags**: IRW
+
+---
+## Attr: ListGrid.warnOnRemovalMessage
+
+### Description
+Warning message to show the user on a click on the 'remove' icon if [ListGrid.canRemoveRecords](#attr-listgridcanremoverecords) is true and [ListGrid.warnOnRemoval](#attr-listgridwarnonremoval) is true.
+
+### Groups
+
+- i18nMessages
 
 **Flags**: IRW
 
@@ -6416,18 +6433,6 @@ If set, the [ListGrid.checkboxFieldPartialImage](#attr-listgridcheckboxfieldpart
 **Flags**: IRWA
 
 ---
-## Attr: ListGrid.defaultDateTimeFieldWidth
-
-### Description
-Default width for datetime type fields. See [ListGrid.autoFitDateFields](#attr-listgridautofitdatefields) for details on how this property is used.
-
-### Groups
-
-- autoFitFields
-
-**Flags**: IRW
-
----
 ## Attr: ListGrid.showHeader
 
 ### Description
@@ -6437,6 +6442,18 @@ Should we show the header for this ListGrid?
 
 - gridHeader
 - appearance
+
+**Flags**: IRW
+
+---
+## Attr: ListGrid.defaultDateTimeFieldWidth
+
+### Description
+Default width for datetime type fields. See [ListGrid.autoFitDateFields](#attr-listgridautofitdatefields) for details on how this property is used.
+
+### Groups
+
+- autoFitFields
 
 **Flags**: IRW
 
@@ -9704,50 +9721,5 @@ Whether at least one item is selected
 ### Groups
 
 - selection
-
----
-## Method: ListGrid.editFailed
-
-### Description
-Called when an attempt to save inline edits fails, due to a validation error or other server error.
-
-The default implementation of editFailed does nothing for normal validation errors, which are displayed before editFailed() is called. For any other errors, the default implementation will call [RPCManager.handleError](RPCManager.md#classmethod-rpcmanagerhandleerror), which by default will result in a warning dialog.
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| rowNum | [number](#type-number) | false | — | current index of the row we attempted to save |
-| colNum | [number](#type-number) | false | — | index of the column where the edit failed, if applicable |
-| newValues | [Object](../reference.md#type-object)|[Record](#type-record) | false | — | new values that we attempted to save |
-| oldValues | [Record](#type-record) | false | — | the complete original values from before the save occurred |
-| editCompletionEvent | [EditCompletionEvent](../reference.md#type-editcompletionevent) | false | — | Edit completion event that led to the save attempt |
-| dsResponse | [DSResponse](#type-dsresponse) | true | — | DSResponse, for saves through a DataSource |
-
-### Groups
-
-- editing
-
----
-## Method: ListGrid.cellContextClick
-
-### Description
-Called when a cell receives a contextclick event.
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| record | [ListGridRecord](#type-listgridrecord) | false | — | cell record as returned by getCellRecord |
-| rowNum | [number](#type-number) | false | — | row number for the cell |
-| colNum | [number](#type-number) | false | — | column number of the cell |
-
-### Returns
-
-`[boolean](../reference.md#type-boolean)` — whether to cancel the event
-
-### Groups
-
-- events
 
 ---

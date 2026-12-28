@@ -4,6 +4,51 @@
 
 ---
 
+## Method: ListGrid.editFailed
+
+### Description
+Called when an attempt to save inline edits fails, due to a validation error or other server error.
+
+The default implementation of editFailed does nothing for normal validation errors, which are displayed before editFailed() is called. For any other errors, the default implementation will call [RPCManager.handleError](RPCManager.md#classmethod-rpcmanagerhandleerror), which by default will result in a warning dialog.
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| rowNum | [number](#type-number) | false | — | current index of the row we attempted to save |
+| colNum | [number](#type-number) | false | — | index of the column where the edit failed, if applicable |
+| newValues | [Object](../reference.md#type-object)|[Record](#type-record) | false | — | new values that we attempted to save |
+| oldValues | [Record](#type-record) | false | — | the complete original values from before the save occurred |
+| editCompletionEvent | [EditCompletionEvent](../reference_2.md#type-editcompletionevent) | false | — | Edit completion event that led to the save attempt |
+| dsResponse | [DSResponse](#type-dsresponse) | true | — | DSResponse, for saves through a DataSource |
+
+### Groups
+
+- editing
+
+---
+## Method: ListGrid.cellContextClick
+
+### Description
+Called when a cell receives a contextclick event.
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| record | [ListGridRecord](#type-listgridrecord) | false | — | cell record as returned by getCellRecord |
+| rowNum | [number](#type-number) | false | — | row number for the cell |
+| colNum | [number](#type-number) | false | — | column number of the cell |
+
+### Returns
+
+`[boolean](../reference.md#type-boolean)` — whether to cancel the event
+
+### Groups
+
+- events
+
+---
 ## Method: ListGrid.showFields
 
 ### Description
@@ -298,7 +343,7 @@ Note that if [ListGrid.saveRequestProperties](ListGrid_1.md#attr-listgridsavereq
 | Name | Type | Optional | Default | Description |
 |------|------|----------|---------|-------------|
 | rows | [Array of Number](#type-array-of-number) | true | — | optionally specify which rows to save |
-| saveCallback | [Callback](../reference.md#type-callback) | true | — | If specified this callback will be fired on a successful save of the specified rows. Note that if there are no pending edits to be saved this callback will not fire - you can check for this condition using [ListGrid.hasChanges](#method-listgridhaschanges) or [ListGrid.rowHasChanges](#method-listgridrowhaschanges). Use [ListGrid.editFailed](ListGrid_1.md#method-listgrideditfailed) to find out about failures encountered during saving (on a per-row basis). |
+| saveCallback | [Callback](../reference.md#type-callback) | true | — | If specified this callback will be fired on a successful save of the specified rows. Note that if there are no pending edits to be saved this callback will not fire - you can check for this condition using [ListGrid.hasChanges](#method-listgridhaschanges) or [ListGrid.rowHasChanges](#method-listgridrowhaschanges). Use [ListGrid.editFailed](#method-listgrideditfailed) to find out about failures encountered during saving (on a per-row basis). |
 
 ### Returns
 
@@ -1901,7 +1946,7 @@ The 'callback' parameter provides a notification when the save attempt completes
 
 Note that if this method was unable to determine the row to be saved, the callback will NOT fire - in this case, the method is a no-op.
 
-Other, standard callbacks such as [ListGrid.editComplete](#method-listgrideditcomplete), [ListGrid.editFailed](ListGrid_1.md#method-listgrideditfailed) and [ListGrid.cellChanged](#method-listgridcellchanged) will fire normally.
+Other, standard callbacks such as [ListGrid.editComplete](#method-listgrideditcomplete), [ListGrid.editFailed](#method-listgrideditfailed) and [ListGrid.cellChanged](#method-listgridcellchanged) will fire normally.
 
 Note this method does not hide the inline editors if they are showing - to explicitly save and end editing, use the method 'endEditing()'
 
@@ -4602,9 +4647,11 @@ Notification method executed whenever the groupState of this grid changes. Group
 ### Description
 Unlike [invalidateCache](#method-listgridinvalidatecache) this will perform an asynchronous (background) refresh of this component's data and then call the provided callback method on completion. A grid needs to have a [DataSource](DataSource.md#class-datasource) associated with it to use this method.
 
-If `refreshData()` is called while the grid is waiting for a response from [ListGrid.fetchData](#method-listgridfetchdata) the `refreshData()` call will be aborted. This is because the fetch has higher priority.
+`refreshData()` works whether or not the grid has been drawn, so a grid that is not yet visible (for example, in a Tab that has never been selected) can be kept current. If the grid has never fetched, `refreshData()` performs the grid's first fetch, using the same criteria and request properties as [ListGrid.autoFetchData](ListGrid_1.md#attr-listgridautofetchdata) would.
 
-If [ListGrid.fetchData](#method-listgridfetchdata) is called while the grid is waiting for a response from `refreshData()` and the `fetchData()` call has altered the criteria or sort specifiers, the `refreshData()` call will be aborted.
+If `refreshData()` is called while the grid is waiting for a response from [ListGrid.fetchData](#method-listgridfetchdata), no additional request is sent, since the pending fetch already delivers current data; the callback fires once that fetch completes.
+
+If [ListGrid.fetchData](#method-listgridfetchdata) is called while the grid is waiting for a response from `refreshData()`, and the `fetchData()` call has altered the criteria or sort specifiers, the refreshed data is discarded so that it cannot replace the newer results. The callback still fires, once the data for the new criteria has arrived.
 
 If data is being edited or has been edited without being saved when `refreshData()` is called, the data will be retained so you can save it after the refresh is complete. If you however want to throw away your edited but unsaved data when calling `refreshData()` you first need to call [ListGrid.discardAllEdits](#method-listgriddiscardalledits) which will discard any unsaved edited data.
 
@@ -5165,7 +5212,7 @@ This method will return a row range summary display value containing the current
 
 The [RowRangeDisplay](RowRangeDisplay.md#class-rowrangedisplay) label autoChild shows this value as its contents.
 
-The format of the display value is governed by the [RowRangeDisplayStyle](../reference_2.md#type-rowrangedisplaystyle)
+The format of the display value is governed by the [RowRangeDisplayStyle](../reference_2.md#type-rowrangedisplaystyle). While the grid is grouped, [ListGrid.groupedRowRangeDisplayValue](ListGrid_1.md#attr-listgridgroupedrowrangedisplayvalue) is used instead of a template showing the row range.
 
 ### Returns
 
@@ -6260,6 +6307,8 @@ Selected state is not supported if the component has no dataSource, or the dataS
 
 ### Description
 Retrieves the [row count](ResultSet.md#method-resultsetgetrowcount) for the grid, which may differ from the reported [data length](ResultSet.md#method-resultsetgetlength) if [progressive loading](DataSource.md#attr-datasourceprogressiveloading) is enabled.
+
+When the grid is [grouped](#method-listgridgroupby), this is the count of records in the [ungrouped data](#method-listgridgetoriginaldata), so group header rows are not counted and the value does not change as groups are opened or closed.
 
 See also [ListGrid.getRowCountStatus](#method-listgridgetrowcountstatus)
 

@@ -4700,6 +4700,23 @@ If this listGrid is showing the 'newRecordRow' (used for adding new rows to the 
 **Flags**: IR
 
 ---
+## Attr: ListGrid.groupedRowRangeDisplayValue
+
+### Description
+Dynamic String specifying the format for the [row range summary value](ListGrid_2.md#method-listgridgetrowrangedisplayvalue) while the grid is [grouped](ListGrid_2.md#method-listgridgroupby), used in place of [ListGrid.fullRowRangeDisplayValue](#attr-listgridfullrowrangedisplayvalue) and [ListGrid.briefRowRangeDisplayValue](#attr-listgridbriefrowrangedisplayvalue). No row range is shown, because the visible rows include group headers and depend on which groups are open.
+
+The following variables are available for evaluation within this string:
+
+*   `rowCount`: the [formatted row count](ListGrid_2.md#method-listgridgetformattedrowcount), which counts records only, not group headers
+*   `groupCount`: the number of top-level groups, as a [locale-formatted number](NumberUtil.md#classmethod-numberutiltolocalizedstring)
+
+### Groups
+
+- i18nMessages
+
+**Flags**: IRW
+
+---
 ## Attr: ListGrid.singleCellValueProperty
 
 ### Description
@@ -9704,50 +9721,5 @@ Whether at least one item is selected
 ### Groups
 
 - selection
-
----
-## Method: ListGrid.editFailed
-
-### Description
-Called when an attempt to save inline edits fails, due to a validation error or other server error.
-
-The default implementation of editFailed does nothing for normal validation errors, which are displayed before editFailed() is called. For any other errors, the default implementation will call [RPCManager.handleError](RPCManager.md#classmethod-rpcmanagerhandleerror), which by default will result in a warning dialog.
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| rowNum | [number](#type-number) | false | — | current index of the row we attempted to save |
-| colNum | [number](#type-number) | false | — | index of the column where the edit failed, if applicable |
-| newValues | [Object](../reference.md#type-object)|[Record](#type-record) | false | — | new values that we attempted to save |
-| oldValues | [Record](#type-record) | false | — | the complete original values from before the save occurred |
-| editCompletionEvent | [EditCompletionEvent](../reference_2.md#type-editcompletionevent) | false | — | Edit completion event that led to the save attempt |
-| dsResponse | [DSResponse](#type-dsresponse) | true | — | DSResponse, for saves through a DataSource |
-
-### Groups
-
-- editing
-
----
-## Method: ListGrid.cellContextClick
-
-### Description
-Called when a cell receives a contextclick event.
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| record | [ListGridRecord](#type-listgridrecord) | false | — | cell record as returned by getCellRecord |
-| rowNum | [number](#type-number) | false | — | row number for the cell |
-| colNum | [number](#type-number) | false | — | column number of the cell |
-
-### Returns
-
-`[boolean](../reference.md#type-boolean)` — whether to cancel the event
-
-### Groups
-
-- events
 
 ---

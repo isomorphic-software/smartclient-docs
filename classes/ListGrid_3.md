@@ -4,6 +4,34 @@
 
 ---
 
+## Method: ListGrid.getRowRole
+
+### Description
+Returns the WAI ARIA role for rows within this listGrid.
+
+If the record has a value for the [ListGrid.recordRowRoleProperty](ListGrid_1.md#attr-listgridrecordrowroleproperty), this will be respected.  
+Otherwise if [ListGrid.rowRole](ListGrid_1.md#attr-listgridrowrole) is specified, it will be used.
+
+If the property is not explicitly set, default implementation will return `"separator"` for separator rows, `"listitem"` for data rows if this listGrid has [role:"list"](ListGrid_1.md#attr-listgridariarole), or `"row"` for data rows if this listGrid has `ariaRole:"grid"`.
+
+### Parameters
+
+| Name | Type | Optional | Default | Description |
+|------|------|----------|---------|-------------|
+| rowNum | [Integer](../reference_2.md#type-integer) | false | — | row index |
+| record | [ListGridRecord](#type-listgridrecord) | false | — | Record for the row in question |
+
+### Returns
+
+`[String](#type-string)` — role for rows within this grid
+
+### Groups
+
+- accessibility
+
+**Flags**: A
+
+---
 ## Method: ListGrid.sort
 
 ### Description

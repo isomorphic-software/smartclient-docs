@@ -4833,7 +4833,7 @@ Default implementation returns an object with combined properties from any speci
 |------|------|----------|---------|-------------|
 | rowNum | [Integer](../reference_2.md#type-integer) | false | — | row index |
 | record | [ListGridRecord](#type-listgridrecord) | false | — | record for the row in question |
-| role | [String](#type-string) | false | — | ARIA role for the cell as returned by [ListGrid.getRowRole](#method-listgridgetrowrole) |
+| role | [String](#type-string) | false | — | ARIA role for the cell as returned by [ListGrid.getRowRole](ListGrid_3.md#method-listgridgetrowrole) |
 
 ### Returns
 
@@ -5405,11 +5405,15 @@ Notification method executed whenever the groupState of this grid changes. Group
 ### Description
 Unlike [invalidateCache](#method-listgridinvalidatecache) this will perform an asynchronous (background) refresh of this component's data and then call the provided callback method on completion. A grid needs to have a [DataSource](DataSource_1.md#class-datasource) associated with it to use this method.
 
-`refreshData()` works whether or not the grid has been drawn, so a grid that is not yet visible (for example, in a Tab that has never been selected) can be kept current. If the grid has never fetched, `refreshData()` performs the grid's first fetch, using the same criteria and request properties as [ListGrid.autoFetchData](ListGrid_1.md#attr-listgridautofetchdata) would.
+The callback is always called asynchronously, after `refreshData()` has returned, even if the DataSource responds synchronously.
+
+`refreshData()` works whether or not the grid is drawn, and does not draw it. This applies both to a grid that has never been drawn (for example, in a Tab that has never been selected) and to one that was drawn and later [cleared](Canvas_1.md#method-canvasclear). An undrawn grid refreshes its first page of rows, which is what it shows when it is next drawn. If the grid has never fetched, `refreshData()` performs the grid's first fetch, using the same criteria and request properties as [ListGrid.autoFetchData](ListGrid_1.md#attr-listgridautofetchdata) would.
 
 If `refreshData()` is called while the grid is waiting for a response from [ListGrid.fetchData](#method-listgridfetchdata), no additional request is sent, since the pending fetch already delivers current data; the callback fires once that fetch completes.
 
 If [ListGrid.fetchData](#method-listgridfetchdata) is called while the grid is waiting for a response from `refreshData()`, and the `fetchData()` call has altered the criteria or sort specifiers, the refreshed data is discarded so that it cannot replace the newer results. The callback still fires, once the data for the new criteria has arrived.
+
+In both of these cases the grid's data comes from a fetch other than the refresh, and the callback is passed the response of whichever fetch completed last. In every case, when the callback fires the grid holds data matching its current criteria and sort.
 
 If data is being edited or has been edited without being saved when `refreshData()` is called, the data will be retained so you can save it after the refresh is complete. If you however want to throw away your edited but unsaved data when calling `refreshData()` you first need to call [ListGrid.discardAllEdits](#method-listgriddiscardalledits) which will discard any unsaved edited data.
 
@@ -9106,33 +9110,5 @@ This object can be passed to [ListGrid.setSortState](#method-listgridsetsortstat
 ### See Also
 
 - [ListGrid.setSortState](#method-listgridsetsortstate)
-
----
-## Method: ListGrid.getRowRole
-
-### Description
-Returns the WAI ARIA role for rows within this listGrid.
-
-If the record has a value for the [ListGrid.recordRowRoleProperty](ListGrid_1.md#attr-listgridrecordrowroleproperty), this will be respected.  
-Otherwise if [ListGrid.rowRole](ListGrid_1.md#attr-listgridrowrole) is specified, it will be used.
-
-If the property is not explicitly set, default implementation will return `"separator"` for separator rows, `"listitem"` for data rows if this listGrid has [role:"list"](ListGrid_1.md#attr-listgridariarole), or `"row"` for data rows if this listGrid has `ariaRole:"grid"`.
-
-### Parameters
-
-| Name | Type | Optional | Default | Description |
-|------|------|----------|---------|-------------|
-| rowNum | [Integer](../reference_2.md#type-integer) | false | — | row index |
-| record | [ListGridRecord](#type-listgridrecord) | false | — | Record for the row in question |
-
-### Returns
-
-`[String](#type-string)` — role for rows within this grid
-
-### Groups
-
-- accessibility
-
-**Flags**: A
 
 ---

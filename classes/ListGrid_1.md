@@ -1577,7 +1577,7 @@ Developers may configure different ARIA HTML roles and attributes by modifying t
 | ListGrid | listGrid.ariaRole, [ariaState](Canvas_1.md#attr-canvasariastate), [ListGrid.getAriaState](ListGrid_2.md#method-listgridgetariastate). |
 |---|---|
 | header / header buttons | [ListGrid.headerAriaRole](#attr-listgridheaderariarole), [ListGrid.headerButtonAriaRole](#attr-listgridheaderbuttonariarole), [ListGridField.headerButtonAriaRole](ListGridField.md#attr-listgridfieldheaderbuttonariarole) [ListGrid.headerButtonAriaState](#attr-listgridheaderbuttonariastate), [ListGridField.headerButtonAriaState](ListGridField.md#attr-listgridfieldheaderbuttonariastate) |
-| rows | [ListGrid.rowRole](#attr-listgridrowrole), [ListGrid.recordRowRoleProperty](#attr-listgridrecordrowroleproperty), [ListGrid.rowAriaState](#attr-listgridrowariastate), [ListGrid.recordRowAriaStateProperty](#attr-listgridrecordrowariastateproperty) , [ListGrid.getRowRole](ListGrid_2.md#method-listgridgetrowrole), [ListGrid.getRowAriaState](ListGrid_2.md#method-listgridgetrowariastate). To update row state at runtime, developers may redraw the grid or its body. |
+| rows | [ListGrid.rowRole](#attr-listgridrowrole), [ListGrid.recordRowRoleProperty](#attr-listgridrecordrowroleproperty), [ListGrid.rowAriaState](#attr-listgridrowariastate), [ListGrid.recordRowAriaStateProperty](#attr-listgridrecordrowariastateproperty) , [ListGrid.getRowRole](ListGrid_3.md#method-listgridgetrowrole), [ListGrid.getRowAriaState](ListGrid_2.md#method-listgridgetrowariastate). To update row state at runtime, developers may redraw the grid or its body. |
 | cells | [ListGrid.cellRole](#attr-listgridcellrole), [ListGrid.recordCellRoleProperty](#attr-listgridrecordcellroleproperty) , [ListGrid.getCellRole](ListGrid_2.md#method-listgridgetcellrole), [ListGrid.getCellAriaState](ListGrid_2.md#method-listgridgetcellariastate). To update cell state at runtime, developers may redraw the grid or its body. |
 
 ### Groups
@@ -7210,7 +7210,7 @@ Override of [SavedSearches.adminRole](SavedSearches.md#attr-savedsearchesadminro
 ## Attr: ListGrid.rowRole
 
 ### Description
-Returns the default WAI ARIA role for rows within this listGrid. See [ListGrid.getRowRole](ListGrid_2.md#method-listgridgetrowrole)
+Returns the default WAI ARIA role for rows within this listGrid. See [ListGrid.getRowRole](ListGrid_3.md#method-listgridgetrowrole)
 
 **Flags**: IRWA
 

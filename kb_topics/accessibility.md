@@ -65,7 +65,7 @@ JAWS: By default, JAWS treats a web page as a web document - text interspersed w
 - [Canvas.setAriaState](../classes/Canvas_1.md#method-canvassetariastate)
 - [ListGrid.getCellRole](../classes/ListGrid_2.md#method-listgridgetcellrole)
 - [ListGrid.getCellAriaState](../classes/ListGrid_2.md#method-listgridgetcellariastate)
-- [ListGrid.getRowRole](../classes/ListGrid_2.md#method-listgridgetrowrole)
+- [ListGrid.getRowRole](../classes/ListGrid_3.md#method-listgridgetrowrole)
 - [ListGrid.getRowAriaState](../classes/ListGrid_2.md#method-listgridgetrowariastate)
 - [ListGrid.getHeaderButtonAriaState](../classes/ListGrid_2.md#method-listgridgetheaderbuttonariastate)
 - [Canvas.ariaRole](../classes/Canvas_1.md#attr-canvasariarole)

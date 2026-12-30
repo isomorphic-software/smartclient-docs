@@ -63,6 +63,12 @@ The location of this directory can be changed, or individual DataSources can be 
 
 The directory containing dataSource defintions should not be made publicly accessible via the webserver. DataSource configuration files can contain sensitive data that should only be read by the server. When loading a dataSource via the `loadDS` tag or by hitting the `DataSourceLoader` servlet such data will not be passed to the client.
 
+What is withheld is a fixed set of server-only settings (SQL and table configuration, declarative security, server-side validator conditions and similar). Every other attribute is delivered to the client, including custom attributes not declared in [Component Schema](componentSchema.md#kb-topic-component-schema) - so a field declared as ``<field name="photo" type="imageFile" cropSource="portrait"/>`` can be read in client code as `dataSource.getField("photo").cropSource`. This is a supported way of attaching application-specific metadata to a DataSource or its fields. Note that:
+
+*   custom attribute values arrive as Strings, since nothing declares their type
+*   a field the user may not view ([canView](../classes/DataSourceField.md#attr-datasourcefieldcanview):false, including via [DataSourceField.viewRequires](../classes/DataSourceField.md#attr-datasourcefieldviewrequires)) is delivered with only its name, so its custom attributes are withheld too, except on [clientOnly](../classes/DataSource_1.md#attr-datasourceclientonly) DataSources
+*   a custom attribute whose name matches a framework property will be interpreted as that property, now or in a future release - prefix custom names with something specific to your application to avoid collisions
+
 XML DataSources can also be generated on the fly in case the entire DataSource or portions of it are based on dynamic data. See the server API com.isomorphic.DataSource.addDynamicDSGenerator().
 
 ### See Also

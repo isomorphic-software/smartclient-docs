@@ -181,7 +181,7 @@ NOTE: unless you are building an application that dynamically loads XML Schema w
 *   use the [loadXMLSchemaTag](../kb_topics/loadXMLSchemaTag.md#kb-topic-isomorphicloadxmlschema) tag to eliminate the need for an asynchronous download of an XML Schema file as part of application startup, **OR**
 *   use the "WSDL" tab in the Developer Console to obtain the XML Schema definition as a JavaScript file that can be loaded via a normal HTML `<SCRIPT SRC=>` tag and/or combined with other JavaScript files.
 
-Neither of those approaches requires XSLT in the browser, which loadXMLSchema() does: in browsers without native XSLT support (Chrome 158 and later) a polyfill is loaded automatically, see [XMLTools.loadXSLTProcessor](#classmethod-xmltoolsloadxsltprocessor).
+None of these approaches requires XSLT in the browser: loadXMLSchema() translates the schema in JavaScript, so it also works in browsers that have removed native XSLT (Chrome 158 and later), see [XMLTools.loadXSLTProcessor](#classmethod-xmltoolsloadxsltprocessor).
 
 NOTE: required fields: the XML Schema concept of "required" for an attribute or subelement, expressed via use="required" (for an attribute) or minOccurs > 0 (for a subelement), is that the attribute or element must be present in the XML document _but can have any value_, including being empty or null. The SmartClient notion of required means non-null. You can express the SmartClient notion of required in XML Schema with the combination of minOccurs>0 and a minLength or length "restriction", and SmartClient will recognize the field as SmartClient-required, with all of the behaviors that implies (eg, specially styled form titles, automatic validation, etc).
 
@@ -300,7 +300,7 @@ NOTE: unless you are building an application that dynamically contacts WSDL web 
 
 Platform notes:
 
-*   processing the WSDL in the browser uses XSLT. In browsers without native XSLT support (Chrome 158 and later) a polyfill is loaded automatically, see [XMLTools.loadXSLTProcessor](#classmethod-xmltoolsloadxsltprocessor). Neither approach mentioned above requires XSLT in the browser.
+*   processing the WSDL in the browser does not require XSLT: the translation is done in JavaScript, so loadWSDL() also works in browsers that have removed native XSLT (Chrome 158 and later), see [XMLTools.loadXSLTProcessor](#classmethod-xmltoolsloadxsltprocessor).
 *   if you are using a non-Java server, in order to obtain a JavaScript file representing a web service, you must run the Developer Console in the Java-based SmartClient SDK
 
 ### Parameters
@@ -378,7 +378,7 @@ Takes an XMLDocument and returns it as a String. The output is the document as i
 ### Description
 Ensures that an `XSLTProcessor` implementation is available before XSLT is applied, loading a polyfill if the browser has no native support.
 
-Native XSLT has been removed from Chrome 158 and later, and other browsers have announced the same. SmartClient's own uses of XSLT, [XMLTools.loadXMLSchema](#classmethod-xmltoolsloadxmlschema) and [XMLTools.loadWSDL](#classmethod-xmltoolsloadwsdl), call this method automatically, so they continue to work in such browsers without application changes. Application code that calls [XMLTools.transformNodes](#classmethod-xmltoolstransformnodes) directly should call this method first and perform the transform in the callback.
+Native XSLT has been removed from Chrome 158 and later, and other browsers have announced the same. SmartClient's own XML data binding, [XMLTools.loadXMLSchema](#classmethod-xmltoolsloadxmlschema) and [XMLTools.loadWSDL](#classmethod-xmltoolsloadwsdl), translates schema in JavaScript and needs no XSLT processor, so it works in such browsers without application changes. Application code that calls [XMLTools.transformNodes](#classmethod-xmltoolstransformnodes) directly, or uses a [TransformBuilder](#transformbuilder), should call this method first and perform the transform in the callback.
 
 The polyfill is loaded from [XMLTools.xsltPolyfillURL](#classattr-xmltoolsxsltpolyfillurl), only in browsers that need it and only when a transform is first requested, so there is no cost for other browsers or for pages that never transform XML. It is a WebAssembly build of libxslt, the engine behind browsers' native XSLT, so the result of a transform is unchanged.
 

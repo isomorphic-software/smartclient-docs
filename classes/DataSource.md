@@ -1881,6 +1881,26 @@ Defaults to `dataSource.title` + "s".
 **Flags**: IR
 
 ---
+## Attr: DataSource.strictVelocityEscaping
+
+### Description
+Turns on stricter quoting of request values in the SQL templates of this DataSource ([customSQL](#attr-operationbindingcustomsql), [whereClause](#attr-operationbindingwhereclause) and the other SQL clauses).
+
+By default, values are quoted and escaped when they are written through one of the standard template variables, such as `$criteria.name` or `$values.name`. A value that the template copies into a variable of its own, with `#set` or `#foreach`, is written as it is, and so is a value written as `$!criteria.name`, `$!{criteria.name}` or `$criteria["name"]`.
+
+When this property is true, those values are quoted and escaped too: any String or Date that came in with the request (criteria, values or old values) is quoted wherever the template writes it, under any name. A new value that the template computes from a request value, for example with `$x.toUpperCase()`, is a different object and is not quoted. Numbers and booleans are not affected.
+
+Templates that relied on the old behavior, by writing a copied value inside their own quotes (`'$x'`), need to drop those quotes when this is turned on, or use [$rawValue](#kb-topic-velocitysupport) if the raw value is really what they need.
+
+If not set, the `sql.velocity.strictEscaping` setting in `server.properties` applies, which defaults to false.
+
+### See Also
+
+- [velocitySupport](#kb-topic-velocitysupport)
+
+**Flags**: IR
+
+---
 ## Attr: DataSource.tableName
 
 ### Description

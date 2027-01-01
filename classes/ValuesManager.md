@@ -399,7 +399,7 @@ Call [ValuesManager.validate](#method-valuesmanagervalidate) to check for valida
 ### Description
 Performs silent validation of the value manager values, like [ValuesManager.valuesAreValid](#method-valuesmanagervaluesarevalid). In contrast to [ValuesManager.valuesAreValid](#method-valuesmanagervaluesarevalid), this method allows checking for server-side errors, and finding out what the errors are.
 
-The callback must be passed unless server-side validation is being skipped, and If passed, it always fires, errors or not, firing synchronously if server validation is skipped.
+The callback must be passed unless server-side validation is being skipped, and if passed, it always fires, errors or not, firing synchronously if server validation is skipped.
 
 ### Parameters
 
@@ -632,13 +632,15 @@ Note that if validation errors occur for a value that is not shown in any member
 \- The item in question is hidden  
 \- The member form containing the item is hidden.
 
-If this form has any fields which require server-side validation (see [Validator.serverCondition](Validator.md#attr-validatorservercondition)) this will also be initialized. Such validation will occur asynchronously. Developers can use [ValuesManager.isPendingAsyncValidation](#method-valuesmanagerispendingasyncvalidation) and [ValuesManager.handleAsyncValidationReply](#method-valuesmanagerhandleasyncvalidationreply) to detect and respond to asynchronous validation.
+The returned boolean reflects **client-side validators only**: it is true if every validator that runs in the browser passed, and false if any failed. Validators that need the server - see [Validator.serverCondition](Validator.md#attr-validatorservercondition) and [Validator.serverOnly](Validator.md#attr-validatorserveronly) - cannot finish before this method returns, so `true` does not mean they have passed. For those, this method _initiates_ server validation, which completes asynchronously.
 
-Note that for silent validation, [ValuesManager.valuesAreValid](#method-valuesmanagervaluesarevalid) (client-side) and [ValuesManager.checkForValidationErrors](#method-valuesmanagercheckforvalidationerrors) (client and server-side) can be used instead.
+To find out when full validation, including server validation, has completed, and respond to the outcome in a custom way, either call [ValuesManager.checkForValidationErrors](#method-valuesmanagercheckforvalidationerrors) with a callback, or use [ValuesManager.isPendingAsyncValidation](#method-valuesmanagerispendingasyncvalidation) together with [ValuesManager.handleAsyncValidationReply](#method-valuesmanagerhandleasyncvalidationreply). There is no need to wait for server validation before calling [ValuesManager.saveData](#method-valuesmanagersavedata): the server validates every save.
+
+For silent, client-side-only validation, use [ValuesManager.valuesAreValid](#method-valuesmanagervaluesarevalid).
 
 ### Returns
 
-`[Boolean](#type-boolean)` — true if all validation passed
+`[Boolean](#type-boolean)` — true if all client-side validators passed, false if any failed
 
 ### See Also
 

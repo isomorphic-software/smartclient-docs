@@ -50,7 +50,7 @@ Data Managers provide load-on-demand for datasets too large to be loaded on the 
 - [DataSource.updateData](../classes/DataSource_1.md#method-datasourceupdatedata)
 - [DataSource.removeData](../classes/DataSource_1.md#method-datasourceremovedata)
 - [DataSource.validateData](../classes/DataSource_1.md#method-datasourcevalidatedata)
-- [DataSource.performCustomOperation](../classes/DataSource_1.md#method-datasourceperformcustomoperation)
+- [DataSource.performCustomOperation](../classes/DataSource_2.md#method-datasourceperformcustomoperation)
 - [DataBoundComponent.fetchOperation](../classes/DataBoundComponent.md#attr-databoundcomponentfetchoperation)
 - [DataBoundComponent.updateOperation](../classes/DataBoundComponent.md#attr-databoundcomponentupdateoperation)
 - [DataBoundComponent.addOperation](../classes/DataBoundComponent.md#attr-databoundcomponentaddoperation)

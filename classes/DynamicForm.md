@@ -3194,7 +3194,7 @@ For AdvancedCriteria, behavior is as follows:
 ### Description
 Performs silent validation of the current form values, like [DynamicForm.valuesAreValid](#method-dynamicformvaluesarevalid). In contrast to [DynamicForm.valuesAreValid](#method-dynamicformvaluesarevalid), this method allows checking for server-side errors, and finding out what the errors are.
 
-The callback must be passed unless server-side validation is being skipped, and If passed, it always fires, errors or not, firing synchronously if server validation is skipped.
+The callback must be passed unless server-side validation is being skipped, and if passed, it always fires, errors or not, firing synchronously if server validation is skipped.
 
 ### Parameters
 
@@ -3527,13 +3527,20 @@ Triggered when a SubmitItem is included in the form is submitted and gets presse
 ## Method: DynamicForm.validate
 
 ### Description
-Validates the form without submitting it, and redraws the form to display error messages if there are any validation errors. Returns true if validation succeeds, or false if validation fails.
+Validates the form without submitting it, and redraws the form to display error messages if there are any validation errors.
 
-For databound forms, any [DataSource](DataSource.md#class-datasource) field validators will be run even if there is no associated item in the form. Validators will also be run on hidden form items. In both these cases, validation failure can be handled via [DynamicForm.handleHiddenValidationErrors](#method-dynamicformhandlehiddenvalidationerrors).
+The returned boolean reflects **client-side validators only**: it is true if every validator that runs in the browser passed, and false if any failed. Validators that need the server - see [Validator.serverCondition](Validator.md#attr-validatorservercondition) and [Validator.serverOnly](Validator.md#attr-validatorserveronly) - cannot finish before this method returns, so `true` does not mean they have passed. For those, this method _initiates_ server validation, which completes asynchronously; when the server responds, any errors it reports for items in this form are displayed.
 
-If this form has any fields which require server-side validation (see [Validator.serverCondition](Validator.md#attr-validatorservercondition)) this will also be initialized. Such validation will occur asynchronously. Developers can use [DynamicForm.isPendingAsyncValidation](#method-dynamicformispendingasyncvalidation) and [DynamicForm.handleAsyncValidationReply](#method-dynamicformhandleasyncvalidationreply) to detect and respond to asynchronous validation.
+To find out when full validation, including server validation, has completed, and respond to the outcome in a custom way, use either:
 
-Note that for silent validation, [DynamicForm.valuesAreValid](#method-dynamicformvaluesarevalid) (client-side) and [DynamicForm.checkForValidationErrors](#method-dynamicformcheckforvalidationerrors) (client and server-side) can be used instead.
+*   [DynamicForm.checkForValidationErrors](#method-dynamicformcheckforvalidationerrors), passing a callback. The callback always fires, with either null or a map of every client- and server-side error. This validation is silent: errors are neither stored nor displayed unless the callback does so, for example via [setErrors(errors, true)](#method-dynamicformseterrors)
+*   [DynamicForm.isPendingAsyncValidation](#method-dynamicformispendingasyncvalidation) after calling `validate()`, to tell whether server validation is still in progress, together with [DynamicForm.handleAsyncValidationReply](#method-dynamicformhandleasyncvalidationreply), which is called when it completes
+
+There is no need to wait for server validation before calling [DynamicForm.saveData](#method-dynamicformsavedata): the server validates every save, and errors it returns are shown in the form.
+
+When `validateHiddenFields` is passed as true, validators are also run on hidden items and, for a databound form, on [DataSource](DataSource.md#class-datasource) fields that have no item in the form. Errors on such fields count toward the returned value exactly as other errors do, and since they cannot be shown next to an item, they are also passed to [DynamicForm.handleHiddenValidationErrors](#method-dynamicformhandlehiddenvalidationerrors).
+
+For silent, client-side-only validation, use [DynamicForm.valuesAreValid](#method-dynamicformvaluesarevalid).
 
 ### Parameters
 
@@ -3543,7 +3550,7 @@ Note that for silent validation, [DynamicForm.valuesAreValid](#method-dynamicfor
 
 ### Returns
 
-`[boolean](../reference.md#type-boolean)` — true if validation succeeds, or false if validation fails.
+`[boolean](../reference.md#type-boolean)` — true if all client-side validators passed, false if any failed. Does not reflect server-side validators, whose validation completes asynchronously.
 
 ### Groups
 

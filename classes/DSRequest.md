@@ -366,13 +366,13 @@ This property is only applicable when [exportToFilesystem](#attr-dsrequestexport
 ## Attr: DSRequest.applyCriteriaBeforeAggregation
 
 ### Description
-If set to "true", all criteria for the DSRequest using [serverSummaries](#serversummaries) are applied before aggregation, and the [groupWhereClause](OperationBinding.md#attr-operationbindinggroupwhereclause) is not generated.
+If set to "true", all criteria for the DSRequest using [serverSummaries](#serversummaries) are applied before aggregation, and the [groupWhereClause](#attr-operationbindinggroupwhereclause) is not generated.
 
 This behaves the same way as [OperationBinding.applyCriteriaBeforeAggregation](OperationBinding.md#attr-operationbindingapplycriteriabeforeaggregation), and if defined, overrides the OperationBinding-level setting for this specific DSRequest.
 
 ### See Also
 
-- [OperationBinding.groupWhereClause](OperationBinding.md#attr-operationbindinggroupwhereclause)
+- [OperationBinding.groupWhereClause](#attr-operationbindinggroupwhereclause)
 - [OperationBinding.applyCriteriaBeforeAggregation](OperationBinding.md#attr-operationbindingapplycriteriabeforeaggregation)
 
 **Flags**: IR
@@ -423,23 +423,6 @@ Note that this setting overrides the equivalent [operationBinding setting](Opera
 - [DSRequest.multiInsertNonMatchingStrategy](#attr-dsrequestmultiinsertnonmatchingstrategy)
 
 **Flags**: IRW
-
----
-## Attr: DSRequest.cacheSyncStrategy
-
-### Description
-The [cacheSyncStrategy](../reference_2.md#type-cachesyncstrategy) to use for this specific request. Overrides any [operation-level](OperationBinding.md#attr-operationbindingcachesyncstrategy) or [dataSource-level](DataSource.md#attr-datasourcecachesyncstrategy) `cacheSyncStrategy`
-
-### Groups
-
-- cacheSynchronization
-
-### See Also
-
-- [DataSource.cacheSyncStrategy](DataSource.md#attr-datasourcecachesyncstrategy)
-- [OperationBinding.cacheSyncStrategy](OperationBinding.md#attr-operationbindingcachesyncstrategy)
-
-**Flags**: IR
 
 ---
 ## Attr: DSRequest.componentId
@@ -494,23 +477,6 @@ SOAP headers typically contain request metadata such as a session id for authent
 Note that this only applies to SOAP headers. General HTTP headers for requests may be modified using [RPCRequest.httpHeaders](RPCRequest.md#attr-rpcrequesthttpheaders).
 
 **Flags**: IRW
-
----
-## Attr: DSRequest.cacheSyncTiming
-
-### Description
-The [cacheSyncTiming](../reference_2.md#type-cachesynctiming) to use for this specific request. Overrides any [operation-level](OperationBinding.md#attr-operationbindingcachesynctiming) or [dataSource-level](DataSource.md#attr-datasourcecachesynctiming) `cacheSyncTiming`
-
-### Groups
-
-- cacheSynchronization
-
-### See Also
-
-- [DataSource.cacheSyncStrategy](DataSource.md#attr-datasourcecachesyncstrategy)
-- [OperationBinding.cacheSyncStrategy](OperationBinding.md#attr-operationbindingcachesyncstrategy)
-
-**Flags**: IR
 
 ---
 ## Attr: DSRequest.sortBy
@@ -931,7 +897,7 @@ For [exportClientData()](ListGrid_2.md#method-listgridexportclientdata) calls (c
 
 Again for `exportClientData()` calls, any fields that have a [valueMap](ListGridField.md#attr-listgridfieldvaluemap) defined ordinarily have the mapped value of the field exported, rather than the underlying data value. If you set the `exportValueFields` property, we instead export the underlying data value. Note, there is only one field in this scenario, not a `valueField` and a separate `displayField`, so we export **either** the underlying data value or the mapped value, not both as in the `displayField`/`valueField` case described above.
 
-For [exportData()](DataBoundComponent.md#method-databoundcomponentexportdata) calls (server-driven), we ordinarily export the underlying data value of all fields. However, if you set the `exportValueFields` property explicitly to `false`, any fields that have a DataSource-defined [valueMap](DataSourceField.md#attr-datasourcefieldvaluemap) will have the mapped value exported instead. This is similar to the client-side treatment of valueMaps, except that the defaults are reversed.
+For [exportData()](DataBoundComponent.md#method-databoundcomponentexportdata) calls (server-driven), we ordinarily export the underlying data value of all fields. However, if you set the `exportValueFields` property explicitly to `false`, any fields that have a DataSource-defined [valueMap](DataSourceField.md#attr-datasourcefieldvaluemap) will have the mapped value exported instead. This is similar to the client-side treatment of valueMaps, except that the defaults are reversed. A stored value that has no entry in the valueMap (possible unless the field is of type "enum" or has an "isOneOf" validator) is exported as-is, just as a ListGrid displays it.
 
 For `exportData()` calls, if we encounter a field that has an in-record [displayField](DataSourceField.md#attr-datasourcefielddisplayfield) declared _in the DataSource_, by default we export both the underlying value and the display value, so you end up with two columns in the exported data for that field. You can influence this by setting `exportValueFields` explicitly: if set `true` we export only the value field, and if set `false` we export only the display field. Note, the reason for the similar but not identical behavior of this flag between `exportData()` and `exportClientData()` is backwards compatibility.
 
@@ -998,14 +964,14 @@ Note, OOXML is the only native Excel format that supports streaming: when export
 A set of key:value pairs, mapping field names to expressions that will be evaluated server-side to derive a value for that field. This property allows for client-driven [Transaction Chaining](../kb_topics/transactionChaining.md#kb-topic-transaction-chaining), with some restrictions for security reasons:
 
 *   Normal [server-side Transaction Chaining settings](OperationBinding.md#attr-operationbindingvalues) for a field take precedence over this property, so server-defined rules cannot be overridden from the client
-*   Arbitrary Velocity expressions are not allowed in DSRequests sent from the client (`fieldValueExpressions` is also a valid property on a server-side DSRequest, and normal Velocity expressions _are_ allowed in that case - see the server-side Javadoc for `DSRequest.setFieldValueExpressions()`). For client-originated requests, only the following bindings are allowed - see the [Velocity overview](../kb_topics/velocitySupport.md#kb-topic-velocity-context-variables) for details of what these values mean:
+*   Arbitrary Velocity expressions are not allowed in DSRequests sent from the client (`fieldValueExpressions` is also a valid property on a server-side DSRequest, and normal Velocity expressions _are_ allowed in that case - see the server-side Javadoc for `DSRequest.setFieldValueExpressions()`). For client-originated requests, only the following bindings are allowed - see the [Velocity overview](#kb-topic-velocitysupport) for details of what these values mean:
     *   $currentDate
     *   $currentDateUTC
     *   $transactionDate
     *   $transactionDateUTC
     *   $userId
     *   $masterId - see [DSRequestModifier.value](DSRequestModifier.md#attr-dsrequestmodifiervalue) for details
-    *   References to specific fields in prior responses, via $responseData.first and $responseData.last, with or without parameters. For example, **$responseData.first("myDataSource", "fetch")\[0\].myField**. See the [Velocity overview](../kb_topics/velocitySupport.md#kb-topic-velocity-context-variables) for details of $responseData
+    *   References to specific fields in prior responses, via $responseData.first and $responseData.last, with or without parameters. For example, **$responseData.first("myDataSource", "fetch")\[0\].myField**. See the [Velocity overview](#kb-topic-velocitysupport) for details of $responseData
     *   References to certain metadata properties of prior responses, via $responses.first and $responses.last, with or without parameters. For example, **$responses.last("myDataSource", "fetch").totalRows**. Note that the only properties allowed in a client-driven `fieldValueExpression` are: "startRow", "endRow", "totalRows" and "status"; this restriction does not apply to server-driven `fieldValueExpressions`. See the Velocity overview for details of $responses
 *   Normal [declarative security rules](DataSourceField.md#attr-datasourcefieldeditrequiresrole) apply: if a field is not valid for writing, its `fieldValueExpression` will be ignored. Again, this only applies to client-originated requests.
 

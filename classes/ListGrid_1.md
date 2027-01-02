@@ -6281,18 +6281,6 @@ An automatically generated field that can be dragged to drag the current selecti
 **Flags**: IR
 
 ---
-## Attr: ListGrid.rowRangeDisplayStyle
-
-### Description
-How should the [ListGrid.getFormattedRowRange](ListGrid_2.md#method-listgridgetformattedrowrange) format the row range and row count for display to the user?
-
-### Groups
-
-- rowRangeDisplay
-
-**Flags**: IRW
-
----
 ## Attr: ListGrid.warnOnRemovalMessage
 
 ### Description
@@ -6301,6 +6289,18 @@ Warning message to show the user on a click on the 'remove' icon if [ListGrid.ca
 ### Groups
 
 - i18nMessages
+
+**Flags**: IRW
+
+---
+## Attr: ListGrid.rowRangeDisplayStyle
+
+### Description
+How should the [ListGrid.getFormattedRowRange](ListGrid_2.md#method-listgridgetformattedrowrange) format the row range and row count for display to the user?
+
+### Groups
+
+- rowRangeDisplay
 
 **Flags**: IRW
 
@@ -6433,6 +6433,18 @@ If set, the [ListGrid.checkboxFieldPartialImage](#attr-listgridcheckboxfieldpart
 **Flags**: IRWA
 
 ---
+## Attr: ListGrid.defaultDateTimeFieldWidth
+
+### Description
+Default width for datetime type fields. See [ListGrid.autoFitDateFields](#attr-listgridautofitdatefields) for details on how this property is used.
+
+### Groups
+
+- autoFitFields
+
+**Flags**: IRW
+
+---
 ## Attr: ListGrid.showHeader
 
 ### Description
@@ -6442,18 +6454,6 @@ Should we show the header for this ListGrid?
 
 - gridHeader
 - appearance
-
-**Flags**: IRW
-
----
-## Attr: ListGrid.defaultDateTimeFieldWidth
-
-### Description
-Default width for datetime type fields. See [ListGrid.autoFitDateFields](#attr-listgridautofitdatefields) for details on how this property is used.
-
-### Groups
-
-- autoFitFields
 
 **Flags**: IRW
 

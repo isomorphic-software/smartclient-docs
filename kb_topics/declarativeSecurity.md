@@ -16,7 +16,7 @@ See [Standalone DataSource Usage](standaloneDataSourceUsage.md#kb-topic-standalo
 **NOTE:** Declarative security only works for DataSource operations (including DataSource DMI operations). If you want to limit access to an ordinary RPC-DMI method - so it can only be called by authenticated users, only users with a certain role, etc - you have two choices:
 
 *   Have your DMI method accept a parameter of type `HttpServletRequest`; that will cause SmartClient to pass the current servlet request into your method, and you can directly call the `getRemoteUser()` and `isUserInRole()` methods to implement your own security
-*   Migrate your RPC-DMIs to DataSource DMI operations and get full declarative security support that way. Note that **any** plain RPC-DMI function can be reworked as a DataSource DMI operation; even if your RPC-DMI manifestly is not fetching a dataset or updating a record, you can use a [custom operation](../classes/DataSource_2.md#method-datasourceperformcustomoperation)
+*   Migrate your RPC-DMIs to DataSource DMI operations and get full declarative security support that way. Note that **any** plain RPC-DMI function can be reworked as a DataSource DMI operation; even if your RPC-DMI manifestly is not fetching a dataset or updating a record, you can use a [custom operation](../classes/DataSource_1.md#method-datasourceperformcustomoperation)
 
 Requests that fail to pass Declarative Security checks will return a response with status of [STATUS\_AUTHORIZATION\_FAILURE](../classes/RPCResponse.md#classattr-rpcresponsestatus_authorization_failure).
 
